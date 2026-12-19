@@ -2,6 +2,69 @@
 
 多维度 AI 安全信息采集及治理平台：**AI 安全态势感知** + **12 类事件专属流程引擎**。
 
+## 运转机制
+
+平台由「**云端采编** → **GitHub 总库** → **本机入库/宣贯**」三段构成，采集研判与业务平台解耦，各自独立运行。
+
+```mermaid
+flowchart LR
+  subgraph CLOUD["☁️ 云端 · 采编智能体（Cursor Automation）"]
+    A1["白名单 RSS / 检索补盲<br/>npm run collect:raw"]
+    A2["LLM 双轴研判<br/>按 AGENT_INSTRUCTIONS 规则"]
+    A1 --> A2
+  end
+
+  subgraph GH["📦 GitHub 仓库"]
+    D1["data/intel-analyzed/*.json|md<br/>+ LATEST 指针<br/>（git push main）"]
+  end
+
+  subgraph LOCAL["💻 本机 · 业务平台（Next.js + Prisma）"]
+    B1["npm run sync:intel<br/>只读 main 的 LATEST"]
+    B2["POST /api/intel/ingest<br/>Bearer INGEST_TOKEN"]
+    DB[("情报库 Intel<br/>去重积累")]
+    UI["态势大屏 / 情报库 / 工单<br/>12 类事件专属流程引擎"]
+    B1 --> B2 --> DB --> UI
+  end
+
+  subgraph AGENT["🤖 本机 · 宣贯智能体（OpenClaw，可选）"]
+    G1["09:30 触发同步"]
+    G2["10:00 主题吸收 → 日报定稿"]
+    G3["POST /api/briefings/ingest"]
+    G1 --> G2 --> G3
+  end
+
+  A2 -->|"push 分析包"| D1
+  D1 -->|"拉取最新包"| B1
+  G1 -.->|"触发"| B1
+  G3 -.->|"推送日报"| UI
+```
+
+```text
+[云端] 白名单 RSS → collect:raw → Agent 双轴研判
+                                    │
+                                    ▼  git push main
+[GitHub]  data/intel-analyzed/*.json|md + LATEST
+                                    │
+                                    ▼  只读 LATEST
+[本机]   npm run sync:intel → POST /api/intel/ingest（Bearer INGEST_TOKEN）
+                                    │
+                                    ▼
+         情报库 Intel → 态势大屏 / 情报库检索 / 一键转工单（12 类流程）
+
+[本机·可选] 宣贯智能体（OpenClaw）
+         09:30 触发同步 · 10:00 主题吸收 + 日报定稿 → POST /api/briefings/ingest
+```
+
+### 三个角色
+
+| 角色 | 在哪 | 做什么 | 是否必须 |
+| --- | --- | --- | --- |
+| 采编智能体 | 云端 Cursor Automation | 拉 RSS、按规则研判、写分析包并 push GitHub | 可选（也可本机 `npm run collect:github` 代跑） |
+| 业务平台 | 本机/服务器 | 情报入库、态势大屏、情报库、12 类工单流程 | **必须** |
+| 宣贯智能体 | 本机 OpenClaw | 同步编排、主题吸收、每日日报定稿与推送 | 可选 |
+
+> 单智能体也能跑：不接云端 Automation，直接在本机定时执行 `npm run collect:github`（需配置 `LLM_API_KEY`）→ 再 `sync:intel` 入库即可。
+
 ## 技术栈
 
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS 4

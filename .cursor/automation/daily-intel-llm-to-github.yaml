@@ -1,0 +1,32 @@
+# Cursor Cloud Automation · 每日采集 → LLM 分析 → 推 GitHub
+# 前置：仓库已推到 GitHub；Automation secrets 配置 LLM_API_KEY（及可选 LLM_BASE_URL / LLM_MODEL）
+
+name: daily-intel-llm-to-github
+schedule:
+  cron: "0 9 * * *"
+  timezone: Asia/Shanghai
+
+env:
+  LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+  LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+  LLM_MODEL: ${{ secrets.LLM_MODEL }}
+  DATABASE_URL: file:./dev.db
+
+steps:
+  - name: checkout
+    uses: checkout
+
+  - name: setup-node
+    uses: setup-node
+    with:
+      node-version: "22"
+
+  - name: install
+    run: npm ci
+
+  - name: ensure-schema-and-sources
+    run: npx prisma db push && npm run db:seed
+    # seed 会重置演示库；若生产库勿在此 seed。一期演示可保留。
+
+  - name: collect-llm-analyze-push
+    run: npm run collect:github -- --limit 8 --max 20 --push

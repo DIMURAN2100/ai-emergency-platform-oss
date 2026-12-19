@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+intel-inbox/processed
+*.db
+*.db-journal
+.env
+.env.local

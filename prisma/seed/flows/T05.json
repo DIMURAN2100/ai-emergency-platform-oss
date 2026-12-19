@@ -1,0 +1,230 @@
+{
+  "eventType": {
+    "id": "T05",
+    "code": "T05",
+    "name": "机器人安全（总类·态势用）",
+    "seq": 5,
+    "coreCapability": "急停、控制系统、防伤人、现场安全",
+    "expertRoles": [
+      "机器人安全专家",
+      "控制系统工程师",
+      "现场安全员",
+      "值班员",
+      "企业现场负责人"
+    ],
+    "onsiteRequired": "level12"
+  },
+  "flow": {
+    "code": "FLOW-ROBOT",
+    "name": "机器人安全应急流程",
+    "professionalGoal": "人身与现场安全优先 → 急停隔离 → 控制系统审计修复 → 安全恢复验证",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记型号/序列号、现场位置、是否伤人、现场照片或视频",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "机器人安全专家",
+        "actions": "定级；判定伤人 / 失控 / 碰撞风险等级",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N2_5"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N2_5",
+        "name": "紧急停机 / 隔离确认",
+        "seq": 25,
+        "ownerRole": "handler",
+        "ownerLabel": "企业现场负责人 + 专家复核",
+        "actions": "确认急停已执行、动力已切断、围栏隔离到位",
+        "slaMinutes": 60,
+        "isGate": true,
+        "gateField": "emergency_stop_done",
+        "gateHint": "人身安全优先：未完成紧急停机与现场隔离，不得进入深度处置",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N3"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N3",
+        "name": "响应启动",
+        "seq": 30,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "分派现场组或远程组；按需通知设备厂商",
+        "slaFromLevel": true,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4a"],
+        "backCodes": ["N2_5"]
+      },
+      {
+        "code": "N4a",
+        "name": "现场隔离与取证",
+        "seq": 40,
+        "ownerRole": "handler",
+        "ownerLabel": "现场安全员 / 机器人安全专家",
+        "actions": "隔离作业区域，保全运行日志与监控录像",
+        "slaMinutes": 480,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4b"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N4b",
+        "name": "控制系统审计与修复",
+        "seq": 50,
+        "ownerRole": "handler",
+        "ownerLabel": "控制系统工程师",
+        "actions": "排查控制逻辑、传感器、安全回路并修复",
+        "slaMinutes": 1440,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4c"],
+        "backCodes": ["N4a"]
+      },
+      {
+        "code": "N4c",
+        "name": "安全恢复验证",
+        "seq": 60,
+        "ownerRole": "expert",
+        "ownerLabel": "机器人安全专家",
+        "actions": "点动测试、安全功能与急停回路验证",
+        "slaMinutes": 480,
+        "isGate": true,
+        "gateField": "safety_retest_pass",
+        "gateHint": "安全功能验证未通过不得结案，请退回「控制系统审计与修复」",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N4b"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业现场负责人",
+        "actions": "确认设备可安全恢复运行",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4b", "N4c"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "复盘含安全回路改进建议，入知识库",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "robot_model",
+      "label": "机器人型号",
+      "type": "text",
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "robot_sn",
+      "label": "序列号 / 资产号",
+      "type": "text",
+      "group": "identity",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "site_location",
+      "label": "现场位置",
+      "type": "text",
+      "group": "identity",
+      "seq": 30,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N1"],
+      "hint": "厂区/车间/工位，便于现场支援"
+    },
+    {
+      "key": "injury_risk",
+      "label": "伤人风险等级",
+      "type": "select",
+      "options": ["已发生伤害", "高（存在人员暴露）", "中（区域内有人经过）", "低（无人区域）"],
+      "group": "risk",
+      "seq": 40,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "emergency_stop_done",
+      "label": "是否已紧急停机",
+      "type": "bool",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N2_5", "N3", "N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N2_5"],
+      "hint": "硬卡点字段：必须为「是」才能继续"
+    },
+    {
+      "key": "isolation_done",
+      "label": "是否完成现场隔离",
+      "type": "bool",
+      "group": "action",
+      "seq": 60,
+      "visibleNodes": ["N2_5", "N3", "N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N2_5"]
+    },
+    {
+      "key": "control_system_audit",
+      "label": "控制系统审计结论",
+      "type": "textarea",
+      "group": "action",
+      "seq": 70,
+      "visibleNodes": ["N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4b"]
+    },
+    {
+      "key": "safety_retest_pass",
+      "label": "安全恢复验证是否通过",
+      "type": "bool",
+      "group": "retest",
+      "seq": 80,
+      "visibleNodes": ["N4c", "N5", "N6"],
+      "requiredNodes": ["N4c"],
+      "hint": "硬卡点字段：安全功能与急停回路验证结果"
+    }
+  ]
+}

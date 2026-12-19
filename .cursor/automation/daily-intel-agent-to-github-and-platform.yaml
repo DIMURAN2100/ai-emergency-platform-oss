@@ -1,0 +1,15 @@
+# Cursor Automation · 采集 → Agent 分析 → 仅推 GitHub
+# 本机导入：npm run sync:intel
+#
+# Agent Instructions：粘贴同目录 AGENT_INSTRUCTIONS.md
+
+name: daily-intel-agent-to-github
+schedule:
+  cron: "0 9 * * *"
+  timezone: Asia/Shanghai
+
+env:
+  DATABASE_URL: file:./dev.db
+
+# 不需要 INGEST_* secrets（云端不推平台）
+# 用户本机 .env 保留 INGEST_TOKEN + INGEST_ENDPOINT=http://localhost:3000/api/intel/ingest

@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+*.log
+.env
+.env.local
+prisma/dev.db
+prisma/dev.db-journal
+intel-inbox/processed/
+data/sync-state.json
+data/intel-raw/*.json
+_extract*
+docs/intel-samples-from-db.json
+tsconfig.tsbuildinfo
+.DS_Store

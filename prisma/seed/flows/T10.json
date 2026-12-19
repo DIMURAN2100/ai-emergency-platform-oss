@@ -1,0 +1,188 @@
+{
+  "eventType": {
+    "id": "T10",
+    "code": "T10",
+    "name": "伦理与合规安全应急",
+    "seq": 10,
+    "coreCapability": "算法备案、歧视投诉、高风险场景合规",
+    "expertRoles": ["合规专员", "法务", "算法治理专家", "值班员", "企业合规负责人"],
+    "onsiteRequired": "never"
+  },
+  "flow": {
+    "code": "FLOW-ETHICS-COMPLIANCE",
+    "name": "伦理与合规安全应急流程",
+    "professionalGoal": "合规差距分析 → 法务与合规会签及监管对接 → 整改落实（技术处置非主路径）",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记应用场景、投诉或舆情事由、涉及主体",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "合规专员",
+        "actions": "定级；判定是否涉备案、高风险场景、算法歧视等",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N2_5"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N2_5",
+        "name": "合规差距分析",
+        "seq": 25,
+        "ownerRole": "expert",
+        "ownerLabel": "合规专员 + 算法治理专家",
+        "actions": "输出差距清单与证据材料，判断是否需监管对接",
+        "slaMinutes": 480,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N3",
+        "name": "法务 / 合规会签与监管对接",
+        "seq": 30,
+        "ownerRole": "expert",
+        "ownerLabel": "法务 + 合规专员",
+        "actions": "形成会签结论、对外说明口径，记录监管沟通",
+        "slaMinutes": 720,
+        "isGate": true,
+        "gateField": "legal_signoff",
+        "gateMode": "answered",
+        "gateHint": "未取得法务/合规会签结论，不得对外整改与发布说明",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4"],
+        "backCodes": ["N2_5"]
+      },
+      {
+        "code": "N4",
+        "name": "整改方案落实",
+        "seq": 40,
+        "ownerRole": "handler",
+        "ownerLabel": "企业 + 合规专员",
+        "actions": "模型或规则整改、流程制度完善、对外说明发布",
+        "slaMinutes": 4320,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业合规负责人",
+        "actions": "确认整改承诺关键节点完成",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "合规案例与口径入库",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "use_scenario",
+      "label": "应用场景",
+      "type": "select",
+      "options": ["招聘", "信贷", "医疗", "教育", "公共服务", "内容推荐", "其他"],
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "complaint_reason",
+      "label": "投诉 / 舆情事由",
+      "type": "textarea",
+      "group": "risk",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "filing_status",
+      "label": "算法备案状态",
+      "type": "select",
+      "options": ["已备案", "备案中", "未备案", "不适用"],
+      "group": "risk",
+      "seq": 30,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "gap_list",
+      "label": "合规差距清单",
+      "type": "textarea",
+      "group": "action",
+      "seq": 40,
+      "visibleNodes": ["N2_5", "N3", "N4", "N5", "N6"],
+      "requiredNodes": ["N2_5"]
+    },
+    {
+      "key": "legal_signoff",
+      "label": "法务 / 合规会签结论",
+      "type": "textarea",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N3", "N4", "N5", "N6"],
+      "requiredNodes": ["N3"],
+      "hint": "硬卡点字段：需写明会签人与结论"
+    },
+    {
+      "key": "regulator_contact",
+      "label": "监管对接记录",
+      "type": "textarea",
+      "group": "action",
+      "seq": 60,
+      "visibleNodes": ["N3", "N4", "N5", "N6"],
+      "requiredNodes": []
+    },
+    {
+      "key": "remediation_plan",
+      "label": "整改方案与承诺",
+      "type": "textarea",
+      "group": "retest",
+      "seq": 70,
+      "visibleNodes": ["N4", "N5", "N6"],
+      "requiredNodes": ["N4"]
+    }
+  ]
+}

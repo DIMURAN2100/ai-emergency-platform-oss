@@ -1,0 +1,183 @@
+{
+  "eventType": {
+    "id": "T04",
+    "code": "T04",
+    "name": "内容与社会安全应急",
+    "seq": 4,
+    "coreCapability": "深伪鉴别、内容合规、舆论研判",
+    "expertRoles": ["内容安全专家", "深伪鉴别", "舆情研判", "宣传/网信对接", "值班员"],
+    "onsiteRequired": "never"
+  },
+  "flow": {
+    "code": "FLOW-CONTENT-SOCIAL",
+    "name": "内容与社会安全应急流程",
+    "professionalGoal": "紧急限流下架 → 技术鉴别与口径协同并行 → 确认闭环",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记内容形态、传播平台、链接与扩散情况",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "内容安全专家",
+        "actions": "定级；初判真伪与违法违规类型",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N3",
+        "name": "紧急下架 / 限流",
+        "seq": 30,
+        "ownerRole": "handler",
+        "ownerLabel": "企业 + 值班协调",
+        "actions": "推动平台侧下架或限流，留存下架证明",
+        "slaMinutes": 120,
+        "isGate": true,
+        "gateField": "takedown_proof",
+        "gateMode": "answered",
+        "gateHint": "高敏内容须先完成下架/限流并留存证明，方可进入鉴别与口径阶段",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4a", "N4b"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N4a",
+        "name": "技术鉴别",
+        "seq": 40,
+        "ownerRole": "expert",
+        "ownerLabel": "深伪鉴别 / 内容安全专家",
+        "actions": "深伪与合成痕迹鉴别，出具结论与证据包",
+        "slaMinutes": 480,
+        "parallelGroup": "P4",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N4b",
+        "name": "口径与舆情协同",
+        "seq": 45,
+        "ownerRole": "analyst",
+        "ownerLabel": "舆情研判 + 宣传对接",
+        "actions": "形成对外口径要点，持续监测扩散",
+        "slaMinutes": 480,
+        "parallelGroup": "P4",
+        "isConditional": true,
+        "conditionExpr": "level<=2",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业 + 宣传/网信（必要时）",
+        "actions": "确认下架到位、口径已对齐",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4a", "N4b"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "案例与鉴别方法入库",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "content_form",
+      "label": "内容形态",
+      "type": "select",
+      "options": ["文本", "图像", "音频", "视频", "深度伪造视频", "混合"],
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "platforms",
+      "label": "传播平台",
+      "type": "text",
+      "group": "identity",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"],
+      "hint": "多个平台以逗号分隔"
+    },
+    {
+      "key": "spread_scale",
+      "label": "扩散量级",
+      "type": "text",
+      "group": "risk",
+      "seq": 30,
+      "visibleNodes": ["*"],
+      "requiredNodes": []
+    },
+    {
+      "key": "takedown_proof",
+      "label": "下架 / 限流证明",
+      "type": "textarea",
+      "group": "action",
+      "seq": 40,
+      "visibleNodes": ["N3", "N4a", "N4b", "N5", "N6"],
+      "requiredNodes": ["N3"],
+      "hint": "卡点字段：填写平台处置回执或截图说明"
+    },
+    {
+      "key": "forensic_conclusion",
+      "label": "鉴别结论",
+      "type": "textarea",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N4a", "N5", "N6"],
+      "requiredNodes": ["N4a"]
+    },
+    {
+      "key": "comms_brief",
+      "label": "对外口径要点",
+      "type": "textarea",
+      "group": "action",
+      "seq": 60,
+      "visibleNodes": ["N4b", "N5", "N6"],
+      "requiredNodes": ["N4b"]
+    }
+  ]
+}

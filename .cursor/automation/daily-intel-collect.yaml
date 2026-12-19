@@ -1,0 +1,41 @@
+# Cursor Cloud Automation · 每日情报采集
+# 使用前：将本仓库推送到 GitHub 私有仓，并在 Automation 环境变量中配置 INGEST_TOKEN / INGEST_ENDPOINT
+
+name: daily-intel-collect
+schedule:
+  cron: "0 9 * * *"
+  timezone: Asia/Shanghai
+
+env:
+  INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
+  INGEST_ENDPOINT: ${{ secrets.INGEST_ENDPOINT }}
+
+steps:
+  - name: checkout
+    uses: checkout
+
+  - name: setup-node
+    uses: setup-node
+    with:
+      node-version: "22"
+
+  - name: install
+    run: npm ci
+
+  - name: db-seed-if-needed
+    run: npx prisma db push && npm run db:seed
+    env:
+      DATABASE_URL: file:./dev.db
+
+  - name: collect-and-push
+    run: npm run collect
+    # 采集失败时 collect.ts 会写入 intel-inbox/*.json 并 exit 2
+
+  - name: commit-inbox-fallback
+    if: failure()
+    run: |
+      git config user.name "cursor-automation"
+      git config user.email "automation@local"
+      git add intel-inbox/*.json 2>/dev/null || true
+      git diff --staged --quiet || git commit -m "chore: intel-inbox fallback $(date -u +%Y-%m-%d)"
+      git push || true

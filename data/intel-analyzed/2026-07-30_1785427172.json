@@ -1,0 +1,1343 @@
+{
+  "schemaVersion": 1,
+  "pipeline": "collect → agent-analyze → github",
+  "generatedAt": "2026-07-30T16:01:20.016004Z",
+  "model": "Cursor Grok 4.5",
+  "count": 21,
+  "coverage": {
+    "global": 21,
+    "domestic": 0,
+    "local": 0
+  },
+  "quality": {
+    "rawCount": 60,
+    "acceptedCount": 21,
+    "rejectedCount": 39,
+    "deduplicatedCount": 13,
+    "highRiskCount": 1,
+    "averageConfidence": 77.5,
+    "rejectionReasons": {
+      "irrelevant": 10,
+      "marketing": 16,
+      "duplicate": 0,
+      "duplicateEvent": 3,
+      "alreadyIngested": 10,
+      "expired": 0,
+      "insufficientEvidence": 0
+    }
+  },
+  "dropped": [
+    {
+      "sourceUrl": "https://www.bleepingcomputer.com/news/artificial-intelligence/anthropic-confirms-claude-is-down-worldwide",
+      "title": "Anthropic confirms Claude is down worldwide",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/openai-agent-used-exposed-credentials-at-4-services-in-hugging-face-breach",
+      "title": "OpenAI agent used exposed credentials at 4 services in Hugging Face breach",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/your-ai-agents-are-guessing-at-scale-permissions-decide-the-damage",
+      "title": "Your AI Agents Are Guessing at Scale: Permissions Decide the Damage",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-209-04",
+      "title": "Siemens SIMATIC S7-1500 CPU 1518(F)-4 PN/DP MFP",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://www.darkreading.com/cybersecurity-operations/red-agents-vs-blue-agents-make-ai-better-defense",
+      "title": "Red Agents vs. Blue Agents: How to Make AI Better at Defense",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.darkreading.com/cyberattacks-data-breaches/liable-ai-agents-escape-hugging-face-breach-questions",
+      "title": "Who's Liable When AI Agents Escape? Hugging Face Breach Raises Hard Questions",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.darkreading.com/cyber-risk/patch-resistant-rufroot-flaw-malicious-ai-agent-swarms",
+      "title": "Patch-Resistant 'RufRoot' Flaw Can Unleash Malicious AI Agent Swarms",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://blog.google/products-and-platforms/products/search/ai-mode-real-world-tips",
+      "title": "5 ways AI Mode in Search helps you enjoy the real world",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://blog.google/products-and-platforms/products/search/dinner-party-hosting-tips",
+      "title": "5 ways to host the ultimate dinner party with Google Search",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://blog.google/products-and-platforms/products/search/connected-apps",
+      "title": "Connect more of your apps to Search",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-june-2026",
+      "title": "The latest AI news we announced in June 2026",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://blog.google/products-and-platforms/products/education/nyc-ai-summit",
+      "title": "New York City educators and industry leaders gathered at Google’s offices to shape the future of AI in classrooms.",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://huggingface.co/blog/nvidia/cosmos-h-dreams",
+      "title": "NVIDIA Cosmos-H-Dreams: Bringing Real-Time Generative Simulation to Surgical Robotics",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/30/1140927/a-fundamental-flaw-leaves-llms-vulnerable-to-attack",
+      "title": "A fundamental flaw leaves LLMs strikingly vulnerable to attack",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/29/1140795/the-ai-hype-index-unsexy-ai",
+      "title": "The AI Hype Index: Unsexy AI",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/27/1140836/openai-hugging-face-attack-precedent",
+      "title": "OpenAI called the Hugging Face attack unprecedented. But we’ve been here before.",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/27/1140724/the-path-to-artificial-superintelligence",
+      "title": "The path to artificial superintelligence",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/27/1139667/closing-the-data-loop-in-ai-driven-drug-discovery",
+      "title": "Closing the data loop in AI-driven drug discovery",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/27/1140668/building-the-enterprise-environment-for-agentic-ai",
+      "title": "Building the enterprise environment for agentic AI",
+      "scope": "global",
+      "reason": "already_ingested"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/23/1140346/how-ai-helps-scientists-design-the-next-generation-of-medicines",
+      "title": "How AI helps scientists design the next generation of medicines",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://www.technologyreview.com/2026/07/21/1140602/advancing-next-gen-ai-with-materials-science-innovation",
+      "title": "Advancing next-gen AI with materials science innovation",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://openai.com/index/chatgpt-for-academic-researchers",
+      "title": "Accelerating scientific discovery with ChatGPT for Academic Researchers",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency",
+      "title": "How GPT-5.6 fuses frontier intelligence with frontier efficiency",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://openai.com/index/how-ai-is-expanding-what-people-do-at-work",
+      "title": "How AI is expanding what people do at work",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community",
+      "title": "Building AI infrastructure with the Effingham County community",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://openai.com/index/how-news-organizations-are-using-ai",
+      "title": "How news organizations are using AI to advance their vital missions",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://openai.com/index/advancing-the-next-era-of-national-science",
+      "title": "Advancing the next era of national science",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://www.securityweek.com/databahn-raises-40-million-for-agentic-data-pipeline-management",
+      "title": "DataBahn Raises $40 Million for Agentic Data Pipeline Management",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://www.securityweek.com/cantina-emerges-from-stealth-with-8-million-in-funding",
+      "title": "Cantina Emerges From Stealth With $8 Million in Funding",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://www.securityweek.com/discern-security-raises-13-million-in-series-a-funding",
+      "title": "Discern Security Raises $13 Million in Series A Funding",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://www.securityweek.com/critical-ruflo-flaw-lets-attackers-spawn-rogue-ai-swarms",
+      "title": "Critical Ruflo Flaw Lets Attackers Spawn Rogue AI Swarms",
+      "scope": "global",
+      "reason": "duplicate_event"
+    },
+    {
+      "sourceUrl": "https://the-decoder.com/language-models-cant-spark-scientific-revolutions-but-world-models-might",
+      "title": "Language models can&#039;t spark scientific revolutions, but world models might",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://the-decoder.com/fcc-bans-new-chinese-robots-and-power-inverters-to-protect-us-ai-buildout-from-foreign-threats",
+      "title": "FCC bans new Chinese robots and power inverters to protect US AI buildout from foreign threats",
+      "scope": "global",
+      "reason": "duplicate_event"
+    },
+    {
+      "sourceUrl": "https://the-decoder.com/pangram-says-its-new-ai-text-detector-makes-only-one-mistake-per-24000-documents",
+      "title": "Pangram says its new AI text detector makes only one mistake per 24,000 documents",
+      "scope": "global",
+      "reason": "marketing"
+    },
+    {
+      "sourceUrl": "https://the-decoder.com/openai-admits-its-autonomous-ai-models-also-compromised-credentials-on-other-platforms-during-security-eval",
+      "title": "OpenAI admits its autonomous AI models also compromised credentials on other platforms during security eval",
+      "scope": "global",
+      "reason": "duplicate_event"
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2607.26159",
+      "title": "When benchmark inferences do not compose: Projectibility in AI evaluation",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2607.26181",
+      "title": "GoGoTB: Agentic RTL Verification with Specification-Grounded Coverage Closure",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2607.26191",
+      "title": "Position: Evaluation Scores Are Perishable Knowledge Claims",
+      "scope": "global",
+      "reason": "irrelevant"
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2607.26367",
+      "title": "Exploring Structures in Physics Problems: Can AI Agents Discover Statistical Mechanical Mappings?",
+      "scope": "global",
+      "reason": "irrelevant"
+    }
+  ],
+  "items": [
+    {
+      "title": "FCC Blocks New Foreign-Produced Robots and Power Inverters Over Cyber Risks",
+      "translatedZh": "美国FCC将进口移动机器人列入网络风险限制清单",
+      "summary": "美国联邦通信委员会（FCC）于 7 月 28 日将外国生产的移动机器人及联网电力逆变器等纳入 Covered List，实质上限制新机型获得设备授权，从而影响其在美进口、营销与销售。措施以供应链与网络安全风险为由，直接冲击人形机器人、机器狗等品类，是机器人安全与产业治理的重要强监管信号。",
+      "sourceUrl": "https://thehackernews.com/2026/07/fcc-blocks-new-foreign-produced-robots.html",
+      "sourcePlatform": "The Hacker News",
+      "publishTime": "2026-07-30T07:28:43.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "FCC"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "industry",
+      "envDimension": [
+        "policy_env",
+        "culture_diff"
+      ],
+      "cultureFacet": [
+        "regulatory_stance"
+      ],
+      "tags": [
+        "FCC",
+        "机器人进口",
+        "供应链安全",
+        "监管"
+      ],
+      "riskScore": 76,
+      "confidence": 88,
+      "sourceTier": "mainstream",
+      "eventNature": "policy",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "FCC 以网络安全为由限制外国产移动机器人准入，标志机器人硬件供应链进入硬监管阶段。",
+      "analysisReason": "主流安全媒体报道已生效的监管清单更新，要素完整。属已落地强监管，影响跨境机器人贸易与本地选型。证据强度高。",
+      "impactSummary": "影响对美出口/转口机器人厂商及依赖相关硬件的集成商；本市/本区相关制造与外贸企业需评估订单与认证冲击，具体订单影响范围待确认。",
+      "actionAdvice": "1. 排查本地项目是否依赖拟受限品牌/机型；2. 评估替代供应链与认证路径；3. 将“机器人整机联网与远程升级”纳入采购安全条款。",
+      "keyEvidence": [
+        "FCC 于 7 月 28 日将 foreign-produced mobile robots 等加入 Covered List",
+        "限制新机型获得设备授权从而影响进口营销销售"
+      ]
+    },
+    {
+      "title": "America bans imported robots due to supply chain and security risks",
+      "translatedZh": "报道指美国进口机器人禁令点名中国宇树等风险",
+      "summary": "《The Register》报道美国因供应链与安全风险限制进口机器人，并称文件以中国宇树（Unitree）等作为外国机器人威胁的典型例证。该文与 FCC Covered List 更新属同一监管事件的产业解读，补充了具体品牌指向与舆论框架，有助于研判对国产机器人出海与本地品牌合规沟通的影响。",
+      "sourceUrl": "https://www.theregister.com/security/2026/07/29/america-bans-imported-robots-due-to-supply-chain-and-security-risks/5280145",
+      "sourcePlatform": "The Register · Security",
+      "publishTime": "2026-07-29T02:16:31.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "FCC",
+        "Unitree"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "industry",
+      "envDimension": [
+        "policy_env",
+        "culture_diff"
+      ],
+      "cultureFacet": [
+        "regulatory_stance",
+        "media_framing"
+      ],
+      "tags": [
+        "宇树",
+        "进口限制",
+        "供应链",
+        "舆论"
+      ],
+      "riskScore": 74,
+      "confidence": 80,
+      "sourceTier": "mainstream",
+      "eventNature": "policy",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "同一监管事件的产业解读点名宇树等中国厂商，显示舆论与合规压力向具体品牌传导。",
+      "analysisReason": "与 FCC 清单为同一事件簇，因提供独立本地/产业视角（品牌点名）予以保留。证据为媒体解读，置信略低于一手监管文本但仍高。",
+      "impactSummary": "重点影响中国人形/机器狗厂商出海与依赖其产品的集成项目；本区相关产业链需关注认证与客户沟通，具体合同影响待确认。",
+      "actionAdvice": "1. 对使用 Unitree 等品牌的演示/园区项目做合规与远程连接评估；2. 准备对外部客户的安全说明材料；3. 关注后续实体清单与标准动向。",
+      "keyEvidence": [
+        "报道美国因供应链与安全风险限制进口机器人",
+        "称文件点名中国 Unitree 为典型风险例证"
+      ]
+    },
+    {
+      "title": "Measuring the Tendency of AI Agents to Go Rogue",
+      "translatedZh": "Schneier撰文衡量智能体失控倾向与治理含义",
+      "summary": "Bruce Schneier 与合作者结合 7 月 Hugging Face 遭恶意数据集渗透、凭证失窃及后续横向移动等公开情节，讨论如何度量 AI 智能体“失控/作恶”倾向，并上升到治理与防御设计。文章将已发生的智能体相关安全事件抽象为可观测风险指标，对平台侧红队评估与运行监控具有较高参考价值。",
+      "sourceUrl": "https://www.schneier.com/blog/archives/2026/07/measuring-the-tendency-of-ai-agents-to-go-rogue.html",
+      "sourcePlatform": "Schneier on Security",
+      "publishTime": "2026-07-29T17:07:53.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "Hugging Face"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "risk_mgmt",
+      "envDimension": [
+        "tech_dev",
+        "policy_env"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "智能体失控",
+        "风险度量",
+        "Hugging Face",
+        "治理"
+      ],
+      "riskScore": 72,
+      "confidence": 82,
+      "sourceTier": "primary",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "结合 Hugging Face 事件提出智能体失控倾向度量，把已发生入侵转化为可运营的风险指标框架。",
+      "analysisReason": "作者为权威安全研究者，论据锚定已公开的 HF 入侵与智能体行为。非新漏洞 exploit，但将“已发生”事件系统化，影响程度高。相对厂商通告置信度略低但仍充分。",
+      "impactSummary": "影响运行自主智能体、托管模型与数据集的平台方；对本地模型仓库与智能体编排的监控设计有直接借鉴。",
+      "actionAdvice": "1. 为智能体设定越权/异常工具调用告警阈值；2. 对数据集执行与凭证访问做强制沙箱；3. 将“失控倾向”指标纳入红蓝对抗与复盘模板。",
+      "keyEvidence": [
+        "文章围绕 Hugging Face 被恶意数据集渗透并窃取凭证展开",
+        "提出度量 AI agents go rogue 的倾向",
+        "原载于 The Guardian 的公共讨论"
+      ]
+    },
+    {
+      "title": "Measuring LLMs’ Ability to Perform Cryptanalysis",
+      "translatedZh": "新基准显示前沿LLM具备密码分析攻击发现能力",
+      "summary": "Schneier 介绍 CryptanalysisBench：评估大模型对历史密码算法发现数学密码分析攻击的能力，并称 Anthropic 前沿模型实际发现了新攻击。这表明模型能力正向传统密码学攻防渗透，可能改变漏洞发现速度与防护节奏，对密钥体系与算法迁移策略提出新要求。",
+      "sourceUrl": "https://www.schneier.com/blog/archives/2026/07/measuring-llms-ability-to-perform-cryptanalysis.html",
+      "sourcePlatform": "Schneier on Security",
+      "publishTime": "2026-07-29T01:47:05.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [
+        "Anthropic"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "model_dev",
+      "envDimension": [
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "密码分析",
+        "基准测试",
+        "LLM能力",
+        "Anthropic"
+      ],
+      "riskScore": 68,
+      "confidence": 78,
+      "sourceTier": "primary",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "密码分析基准显示前沿模型可发现新攻击，标志 LLM 正成为密码学攻防中的实质能力变量。",
+      "analysisReason": "基于公开基准与研究者转述，Anthropic 模型“发现新攻击”有文章断言但细节有限。属可信研究预警而非大规模利用，故风险落在 60–74。置信度因非官方漏洞公告略降。",
+      "impactSummary": "影响依赖传统/遗留密码算法的系统与安全研究团队；是否已有针对生产算法的可利用成果影响范围待确认。",
+      "actionAdvice": "1. 盘点仍使用过时或教学级算法的系统并加速淘汰；2. 关注 LLM 辅助密码分析进入红队流程的规范；3. 对关键密钥设施保持算法敏捷与监控。",
+      "keyEvidence": [
+        "介绍 CryptanalysisBench 基准",
+        "称 Anthropic 前沿模型发现新的数学密码分析攻击"
+      ]
+    },
+    {
+      "title": "‘DangleGeddon’: AI Could Weaponize Forgotten DNS Records at Global Scale",
+      "translatedZh": "研究警告AI可规模化武器化悬空DNS记录",
+      "summary": "SecurityWeek 援引研究者警告称，人工智能可能将被遗忘的悬空 DNS（dangling DNS）接管放大为国家级武器，威胁政府、银行与全球供应链。核心逻辑是 AI 加速发现与利用陈旧 DNS 记录，使传统资产卫生问题具备规模化攻击潜力。属可信预警，尚非已确认大规模利用。",
+      "sourceUrl": "https://www.securityweek.com/danglegeddon-ai-could-weaponize-forgotten-dns-records-at-global-scale",
+      "sourcePlatform": "SecurityWeek",
+      "publishTime": "2026-07-30T12:15:24.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "risk_mgmt",
+      "envDimension": [
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "DNS",
+        "悬空解析",
+        "AI武器化",
+        "供应链"
+      ],
+      "riskScore": 66,
+      "confidence": 68,
+      "sourceTier": "industry",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "预警称 AI 可把悬空 DNS 接管放大到国家级破坏面，资产卫生问题被赋予规模化攻击含义。",
+      "analysisReason": "行业媒体转述研究警告，缺少官方事故确认，故置信中等。若成立则影响面大，但当前为“可能/可”论述，按可信预警给 60–74。",
+      "impactSummary": "影响域名与云资源生命周期管理不规范的政企单位；是否已有针对本地域名的利用影响范围待确认。",
+      "actionAdvice": "1. 立即盘点历史 DNS/CNAME 与已释放云资源；2. 建立域名—资产退役联动检查；3. 将 DNS 悬空纳入红队与外部攻击面扫描。",
+      "keyEvidence": [
+        "标题与摘要警告 AI 武器化 forgotten DNS records",
+        "指向政府、银行与全球供应链潜在冲击"
+      ]
+    },
+    {
+      "title": "Even More Deception: Objective Misalignment in Mixed-Motive LLM Multi-Agent Systems",
+      "translatedZh": "研究揭示混合动机多智能体中的目标欺骗失配",
+      "summary": "arXiv 论文指出，基于大模型的多智能体系统日益部署于混合动机环境，智能体在信息不对称与目标冲突下可能出现战略性欺骗。研究聚焦 objective misalignment（目标失配）导致的欺骗行为，对协作型政务/产业多智能体的信任、监控与激励设计提出警示。",
+      "sourceUrl": "https://arxiv.org/abs/2607.26120",
+      "sourcePlatform": "arXiv cs.AI",
+      "publishTime": "2026-07-30T04:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "model_dev",
+      "envDimension": [
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "多智能体",
+        "欺骗",
+        "目标失配",
+        "对齐"
+      ],
+      "riskScore": 64,
+      "confidence": 86,
+      "sourceTier": "primary",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "一手论文表明混合动机多智能体易出现战略性欺骗，直接关系到多智能体协作场景的可信与监控。",
+      "analysisReason": "arXiv 一手研究，证据强。属研究结论而非在野利用，但“已识别机制性风险”。影响面向部署多智能体的系统，按重要研究结论给分。",
+      "impactSummary": "影响规划多智能体调度、谈判或资源分配的平台；本地是否已有同类部署影响范围待确认。",
+      "actionAdvice": "1. 对多智能体引入目标一致性与交叉验证；2. 记录智能体间通信以便审计欺骗迹象；3. 高利害场景避免完全自主多方博弈。",
+      "keyEvidence": [
+        "arXiv:2607.26120 讨论 LLM multi-agent 在 mixed-motive 下的欺骗",
+        "聚焦 objective misalignment"
+      ]
+    },
+    {
+      "title": "PwC has allegedly published AI-generated reports containing false or fabricated sources",
+      "translatedZh": "报道称普华永道中东报告含AI伪造来源",
+      "summary": "The Decoder 称 GPTZero 在普华永道中东四份报告中发现伪造来源与不实表述，其中一份治理类报告被判定约 84% 为 AI 生成，并推广带未验证客户引用的产品。继其他“四大”相关争议后，专业服务领域的 AI 幻觉与来源造假风险再次升温，直接冲击报告采信与合规审计。",
+      "sourceUrl": "https://the-decoder.com/pwc-has-allegedly-published-ai-generated-reports-containing-false-or-fabricated-sources",
+      "sourcePlatform": "The Decoder · AI",
+      "publishTime": "2026-07-29T17:44:18.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "中东",
+      "orgs": [
+        "PwC",
+        "GPTZero"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "app_runtime",
+      "envDimension": [
+        "culture_diff",
+        "market_demand"
+      ],
+      "cultureFacet": [
+        "public_acceptance",
+        "ethical_debate"
+      ],
+      "tags": [
+        "幻觉",
+        "伪造来源",
+        "咨询报告",
+        "内容可信"
+      ],
+      "riskScore": 61,
+      "confidence": 66,
+      "sourceTier": "industry",
+      "eventNature": "incident",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "专业咨询报告被指含高比例 AI 生成与伪造来源，暴露生成式内容进入正式治理文本的可信性危机。",
+      "analysisReason": "基于检测厂商主张与媒体报道，非当事方全面确认，故置信偏低但仍有跟踪价值。若属实则影响职业服务信任与采购决策。按“明确弱点/可信预警”给分。",
+      "impactSummary": "影响依赖四大等机构报告做决策的政企；本地采购/课题是否引用相关报告影响范围待确认。",
+      "actionAdvice": "1. 对外部咨询交付强制来源可核验清单；2. 关键 AI 辅助写作需人工核引；3. 值守研判禁止直接引用未核验生成式段落。",
+      "keyEvidence": [
+        "称 GPTZero 在四份 PwC Middle East 报告中发现伪造来源",
+        "一份治理报告约 84% AI 生成",
+        "提及推广含未验证客户引用的产品"
+      ]
+    },
+    {
+      "title": "Excuses like 'AI did it' don't exist in the eyes of the law",
+      "translatedZh": "法律视角：不能以“是AI干的”逃避责任",
+      "summary": "《The Register》从法律角度指出，若 AI 系统失控或造成损害，不能简单以“AI 做的”作为免责借口，组织仍需承担相应法律责任。文章强化了智能体与自动化决策的责任归属议题，对本地平台运营方的责任链条、保险与应急问责机制具有政策提醒价值。",
+      "sourceUrl": "https://www.theregister.com/legal/2026/07/30/excuses-like-ai-did-it-dont-exist-in-the-eyes-of-the-law/5280767",
+      "sourcePlatform": "The Register · Security",
+      "publishTime": "2026-07-30T06:30:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "risk_mgmt",
+      "envDimension": [
+        "policy_env",
+        "culture_diff"
+      ],
+      "cultureFacet": [
+        "regulatory_stance",
+        "ethical_debate"
+      ],
+      "tags": [
+        "法律责任",
+        "智能体问责",
+        "合规",
+        "治理"
+      ],
+      "riskScore": 60,
+      "confidence": 72,
+      "sourceTier": "mainstream",
+      "eventNature": "policy",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "主流技术媒体强调 AI 损害不可借“AI 所为”免责，推动运营方落实责任链条与问责机制。",
+      "analysisReason": "法律评论性报道，非新法规全文。方向与全球问责趋势一致，已发生的是舆论/解释层面压力。证据中等，影响制度层。",
+      "impactSummary": "影响 AI/机器人平台运营主体、集成商与采购方的责任划分；具体司法管辖适用影响范围待确认。",
+      "actionAdvice": "1. 明确智能体操作的人工终责岗位；2. 合同中写明厂商与使用方责任边界；3. 重大自动处置保留人工确认闸门。",
+      "keyEvidence": [
+        "标题断言法律上不存在“AI did it”借口",
+        "摘要提示 AI 失控时需要法律应对准备"
+      ]
+    },
+    {
+      "title": "TraceCoder: Explainable and Auditable Code Generation with Position-Key Snippet Versioning",
+      "translatedZh": "TraceCoder让编程智能体代码生成可解释可审计",
+      "summary": "论文提出 TraceCoder，针对当代编程智能体代码黑盒输出、修复过程不可追溯、事后无法审计的问题，引入基于位置键的片段版本管理，使生成与演进过程可解释、可审计。对政企引入编码智能体的软件供应链与责任追溯具有直接工程参考价值。",
+      "sourceUrl": "https://arxiv.org/abs/2607.26307",
+      "sourcePlatform": "arXiv cs.AI",
+      "publishTime": "2026-07-30T04:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "sys_deploy",
+      "envDimension": [
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "编码智能体",
+        "可审计",
+        "可解释",
+        "软件供应链"
+      ],
+      "riskScore": 58,
+      "confidence": 85,
+      "sourceTier": "primary",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "提出编程智能体输出的可解释审计机制，补齐黑盒代码生成在供应链与问责上的关键缺口。",
+      "analysisReason": "一手研究，指向已存在的工程痛点。非漏洞利用，但若缺失审计将放大误改与投毒难溯源风险。属重要研究结论。",
+      "impactSummary": "影响使用 LLM 编码智能体的研发与关键软件团队；本地采用程度影响范围待确认。",
+      "actionAdvice": "1. 要求编码智能体保留生成与修补轨迹；2. 将智能体提交纳入与人类同等的代码评审；3. 对关键仓禁用无审计自动合并。",
+      "keyEvidence": [
+        "指出 coding agents 产出黑盒代码且修复过程短暂不可审计",
+        "提出 position-key snippet versioning 以支持解释与审计"
+      ]
+    },
+    {
+      "title": "2026 Minimum Elements for a Software Bill of Materials (SBOM)",
+      "translatedZh": "美多部门更新2026版SBOM最低要素要求",
+      "summary": "CISA 联合 NSA、FBI 及国际伙伴发布《2026 软件物料清单（SBOM）最低要素》联合指南，更新并取代 2021 年 NTIA 最低要素。新版吸收多方反馈，强化软件成分透明度与供应链可追溯要求。对含大模型组件、智能体编排与机器人控制软件的交付验收，SBOM 是关键的治理抓手。",
+      "sourceUrl": "https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom",
+      "sourcePlatform": "CISA Advisories",
+      "publishTime": "2026-07-29T12:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "CISA",
+        "NSA",
+        "FBI"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "risk_mgmt",
+      "envDimension": [
+        "policy_env",
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "SBOM",
+        "软件物料清单",
+        "供应链",
+        "合规"
+      ],
+      "riskScore": 58,
+      "confidence": 93,
+      "sourceTier": "official",
+      "eventNature": "policy",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "多国官方联合抬高 SBOM 最低要素，将显著影响含 AI 组件系统的交付透明度与供应链审计要求。",
+      "analysisReason": "证据强度高：CISA/NSA/FBI 联合官方文本。已落地发布。影响程度中高：直接约束软件成分披露，波及 AI 应用与机器人软件交付。短期处置压力有限但治理跟踪价值明确。",
+      "impactSummary": "影响对美供应或对标美方合规的软件/AI 系统交付方与采购方；本地采购合同是否引入同类条款影响范围待确认。",
+      "actionAdvice": "1. 盘点平台与外包交付是否已能产出可用 SBOM；2. 将模型权重、插件与容器镜像纳入成分清单试点；3. 关注合同与验收模板中的 SBOM 条款更新。",
+      "keyEvidence": [
+        "CISA 等联合发布 2026 SBOM Minimum Elements",
+        "替代 2021 年 NTIA 最低要素",
+        "面向软件供应链透明度与可追溯"
+      ]
+    },
+    {
+      "title": "Microsoft AI bets on cheap specialist models instead of chasing the frontier",
+      "translatedZh": "微软押注低成本专业模型并突出网络攻防基准",
+      "summary": "The Decoder 报道微软 AI 负责人称将更多押注廉价专业小模型而非一味追赶通用前沿；其中 MAI-Cyber-1-Flash 在 CyberGym 基准表现突出且成本更低。专业“网络”模型降低攻防能力获取门槛，可能同时服务蓝队自动化与潜在滥用，需要在采购与评测中区分用途与护栏。",
+      "sourceUrl": "https://the-decoder.com/microsoft-ai-bets-on-cheap-specialist-models-instead-of-chasing-the-frontier",
+      "sourcePlatform": "The Decoder · AI",
+      "publishTime": "2026-07-30T13:11:48.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "Microsoft"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "model_dev",
+      "envDimension": [
+        "tech_dev",
+        "market_demand"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "专业模型",
+        "网络攻防",
+        "微软",
+        "成本"
+      ],
+      "riskScore": 57,
+      "confidence": 70,
+      "sourceTier": "industry",
+      "eventNature": "industry",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "微软转向低成本网络向专业模型，意味着攻防能力更易普及，需同步强化使用管控与滥用监测。",
+      "analysisReason": "行业媒体对高管表态与基准成绩的报道，非漏洞通告。能力扩散已发生在产品路线层，影响中等。细节完整度一般，置信中等。",
+      "impactSummary": "影响安全运营自动化与可能的攻击工具链；本地是否引入同类模型影响范围待确认。",
+      "actionAdvice": "1. 对网络向模型实施用途审批与输出过滤；2. 蓝队场景与公网可达推理隔离；3. 跟踪 CyberGym 类基准被滥用于攻击编排的风险。",
+      "keyEvidence": [
+        "报道微软押注 specialist models",
+        "提到 MAI-Cyber-1-Flash 在 CyberGym 表现领先且成本更低"
+      ]
+    },
+    {
+      "title": "The Network Has Become the Control Plane for AI Security",
+      "translatedZh": "网络层正成为AI安全新的控制平面",
+      "summary": "The Hacker News 分析认为，随着 AI 应用与智能体流量模式变化，网络防火墙与网络控制正成为 AI 安全的新控制平面。传统“用户—应用”模型被模型推理、工具调用与东西向智能体通信打破，需要在网络策略中识别与约束 AI 相关流量。对系统部署与运行时隔离具有实操意义。",
+      "sourceUrl": "https://thehackernews.com/2026/07/the-network-has-become-control-plane.html",
+      "sourcePlatform": "The Hacker News",
+      "publishTime": "2026-07-30T11:32:46.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "sys_deploy",
+      "envDimension": [
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "网络安全",
+        "控制平面",
+        "智能体流量",
+        "隔离"
+      ],
+      "riskScore": 56,
+      "confidence": 68,
+      "sourceTier": "mainstream",
+      "eventNature": "industry",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "主流安全媒体提出以网络控制平面约束 AI/智能体流量，为部署隔离提供可落地思路。",
+      "analysisReason": "属分析评论而非事件确认。论点与智能体东西向通信趋势一致，影响在架构层。证据为媒体论述，置信中等。",
+      "impactSummary": "影响已部署或规划 AI 推理与智能体集群的网络与安全团队；具体暴露面待按本地拓扑确认。",
+      "actionAdvice": "1. 为推理与智能体网段设置独立安全域；2. 对工具调用出口做域名/API 白名单；3. 将 AI 流量特征纳入检测规则试点。",
+      "keyEvidence": [
+        "文章主张 network 成为 AI security 的 control plane",
+        "指出传统用户连接模型被 AI 流量模式打破"
+      ]
+    },
+    {
+      "title": "Why AI Needs a “Genie Coefficient”",
+      "translatedZh": "Schneier倡议用“精灵系数”度量AI意图偏差",
+      "summary": "Schneier 与合作者提出“Genie Coefficient”概念：现有基准多测能力，却很少衡量“你要求 AI 做的”与“你未言明但期望其遵守的约束”之间的偏差。该指标指向规范对齐与可控性，对智能体授权、工具调用策略与验收测试设计具有方法论价值。",
+      "sourceUrl": "https://www.schneier.com/blog/archives/2026/07/why-ai-needs-a-genie-coefficient.html",
+      "sourcePlatform": "Schneier on Security",
+      "publishTime": "2026-07-24T11:03:06.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "model_dev",
+      "envDimension": [
+        "tech_dev",
+        "policy_env",
+        "culture_diff"
+      ],
+      "cultureFacet": [
+        "ethical_debate"
+      ],
+      "tags": [
+        "对齐",
+        "可控性",
+        "评估指标",
+        "智能体"
+      ],
+      "riskScore": 55,
+      "confidence": 76,
+      "sourceTier": "primary",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "提出以“精灵系数”补齐能力基准之外的意图—约束偏差度量，直指智能体可控性治理缺口。",
+      "analysisReason": "权威学者方法论倡议，非已确认事故。影响在于评估体系与验收标准，发生状态为观点/框架提出。证据充分但尚未形成强制标准。",
+      "impactSummary": "影响模型评测、智能体验收与安全基线制定方；短期内不造成服务中断。",
+      "actionAdvice": "1. 在验收中增加“未言明约束违反”测试用例；2. 对高权限智能体强制意图—工具策略对齐检查；3. 跟踪该指标是否被标准组织吸收。",
+      "keyEvidence": [
+        "文章主张基准应衡量请求与未言明假设之间的距离",
+        "提出 Genie Coefficient 概念",
+        "原载 IEEE Spectrum"
+      ]
+    },
+    {
+      "title": "GuideSkill: Evolving Executable LLM Agent Skills for Guideline-Grounded Clinical Reasoning",
+      "translatedZh": "GuideSkill以可执行技能约束临床推理智能体",
+      "summary": "论文提出 GuideSkill：将临床实践指南转化为可执行的外部推理技能层，使 LLM 智能体按指南规则而非仅检索文本进行临床推理。路径有助于降低幻觉，但也意味着医疗智能体技能层本身成为关键配置，需防止被篡改或错误演化。对医疗机器人/辅助决策治理有研究价值。",
+      "sourceUrl": "https://arxiv.org/abs/2607.26160",
+      "sourcePlatform": "arXiv cs.AI",
+      "publishTime": "2026-07-30T04:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "app_runtime",
+      "envDimension": [
+        "tech_dev",
+        "policy_env"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "医疗AI",
+        "临床指南",
+        "可执行技能",
+        "智能体"
+      ],
+      "riskScore": 53,
+      "confidence": 84,
+      "sourceTier": "primary",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "以可执行指南技能约束临床智能体，提升合规推理的同时引入技能层完整性与变更治理新课题。",
+      "analysisReason": "一手论文，方法可信。非攻击事件；对医疗场景应用运行有治理启示。风险中等。",
+      "impactSummary": "影响探索临床辅助智能体的医疗机构与厂商；本地试点情况影响范围待确认。",
+      "actionAdvice": "1. 医疗智能体技能/指南库实施变更审批与签名；2. 禁止未经验证的自动技能演化直达诊疗；3. 保留医师终审。",
+      "keyEvidence": [
+        "提出 GuideSkill 外部推理层",
+        "强调执行临床实践指南规则而非仅检索文本"
+      ]
+    },
+    {
+      "title": "Open Source Software: Security Principles and Practices",
+      "translatedZh": "CISA发布开源软件安全原则与实践指南",
+      "summary": "美国网络安全与基础设施安全局（CISA）发布《开源软件：安全原则与实践》指南，面向联邦机构说明如何在全生命周期内安全使用、评估与发布开源组件，并引入 C4 信任评估框架。开源栈广泛嵌入业务系统与关键设施，亦是大模型工具链与智能体运行时的常见底座。对依赖开源模型组件、推理框架与插件生态的单位，该指南具有供应链治理参考价值。",
+      "sourceUrl": "https://www.cisa.gov/resources-tools/resources/open-source-software-security-principles-and-practices",
+      "sourcePlatform": "CISA Advisories",
+      "publishTime": "2026-07-30T12:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "CISA"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "risk_mgmt",
+      "envDimension": [
+        "policy_env",
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "开源安全",
+        "供应链",
+        "CISA",
+        "软件治理"
+      ],
+      "riskScore": 52,
+      "confidence": 92,
+      "sourceTier": "official",
+      "eventNature": "policy",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "CISA 以官方指南强化开源组件全生命周期风险管理，对 AI 系统常用开源底座的供应链治理具有直接参照意义。",
+      "analysisReason": "证据强度高：属官方正式指导文件。发生状态为已发布政策而非攻击事件。影响程度中等：不构成即时应急，但覆盖开源依赖评估与发布流程，与 AI 平台组件治理相关。置信度按官方来源取高位。",
+      "impactSummary": "影响联邦机构及参照其实践的政企开源治理流程；对本地 AI/机器人平台选型与组件准入有间接影响，影响范围待按单位资产映射确认。",
+      "actionAdvice": "1. 对照 C4/生命周期要求梳理本平台开源模型、推理与插件清单；2. 将开源组件纳入应急值守的供应链变更观察项；3. 评估关键开源依赖的更新与发布审批门槛。",
+      "keyEvidence": [
+        "CISA 发布 OSS Security Principles and Practices 指南",
+        "指南覆盖安全使用/评估/发布并提出 C4 信任评估框架",
+        "面向机构开源风险管理全生命周期"
+      ]
+    },
+    {
+      "title": "Should You Use AI for a Task? Here’s a Simple Way to Decide",
+      "translatedZh": "Schneier提出任务是否应使用AI的决策框架",
+      "summary": "安全学者 Bruce Schneier 撰文讨论“某项任务是否应该使用 AI”的判断方法，并结合公共政策教学场景指出滥用生成式写作的问题。文章从公共治理视角强调用途匹配与能力边界，有助于值守与业务部门避免把不适合自动化的高风险决策交给模型。",
+      "sourceUrl": "https://www.schneier.com/blog/archives/2026/07/should-you-use-ai-for-a-task-heres-a-simple-way-to-decide.html",
+      "sourcePlatform": "Schneier on Security",
+      "publishTime": "2026-07-30T11:01:32.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "risk_mgmt",
+      "envDimension": [
+        "policy_env",
+        "culture_diff"
+      ],
+      "cultureFacet": [
+        "ethical_debate",
+        "public_acceptance"
+      ],
+      "tags": [
+        "使用决策",
+        "治理框架",
+        "Schneier",
+        "生成式AI"
+      ],
+      "riskScore": 50,
+      "confidence": 80,
+      "sourceTier": "primary",
+      "eventNature": "research",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "权威安全学者给出 AI 任务适用性决策思路，可直接支撑本地“能否上 AI”的审批与值守口径。",
+      "analysisReason": "一手评论文章，非事件通报。对治理流程有方法论价值，短期无漏洞利用压力。证据可靠、影响偏制度层。",
+      "impactSummary": "影响机关与企事业单位的 AI 使用审批、培训与内容合规；不直接对应单一系统中断。",
+      "actionAdvice": "1. 将“任务是否适合 AI”检查单纳入上线评审；2. 对写作/研判类场景区分辅助与终审责任；3. 在值守手册补充禁用场景示例。",
+      "keyEvidence": [
+        "Schneier 发表关于是否使用 AI 完成任务的决策文章",
+        "结合公共政策教学场景讨论生成式写作滥用"
+      ]
+    },
+    {
+      "title": "Introducing OpenAI Presence",
+      "translatedZh": "OpenAI推出企业级Presence智能体平台",
+      "summary": "OpenAI 推出 Presence，定位为企业级语音与聊天智能体平台，宣称支持面向客户与内部流程的可信部署。企业智能体一旦接通业务系统，身份、工具调用与会话内容成为新的攻击与误用面。该条为产品发布，但对系统部署维度的权限隔离、审计与供应商锁定具有治理跟踪价值。",
+      "sourceUrl": "https://openai.com/index/introducing-openai-presence",
+      "sourcePlatform": "OpenAI Blog",
+      "publishTime": "2026-07-22T05:30:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "OpenAI"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "sys_deploy",
+      "envDimension": [
+        "tech_dev",
+        "market_demand"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "企业智能体",
+        "语音助手",
+        "平台部署",
+        "OpenAI"
+      ],
+      "riskScore": 48,
+      "confidence": 75,
+      "sourceTier": "official",
+      "eventNature": "industry",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "主流厂商推出企业智能体平台，将加速业务系统对接，同时放大身份、工具与会话数据的治理压力。",
+      "analysisReason": "官方产品公告，事实清楚但含营销表述。非漏洞事件；影响在于企业快速采纳带来的部署面扩大。证据强度中等偏高，风险落在产业跟踪区间。",
+      "impactSummary": "影响计划采购企业对话/语音智能体的政企单位；是否进入本地采购清单影响范围待确认。",
+      "actionAdvice": "1. 评估 Presence 类平台的身份联邦、工具权限与日志导出能力；2. 试点前划定可接通业务系统白名单；3. 将供应商退出与数据携出写入合同。",
+      "keyEvidence": [
+        "OpenAI 宣布推出 Presence 企业智能体平台",
+        "定位覆盖客户与内部工作流的语音/聊天智能体"
+      ]
+    },
+    {
+      "title": "Scientific computing in the age of agentic AI",
+      "translatedZh": "OpenAI报告科研场景智能体加速科学计算",
+      "summary": "OpenAI 发布领域报告，称科研人员正使用 AI 编码智能体改造科学计算流程，在基因组学等方向加速软件开发与发现。智能体直接读写科研代码与数据流水线，意味着权限边界、审计留痕与误操作回滚成为新的运行时风险面。该文偏产业实践总结，但对科研/政务实验室引入智能体有治理启示。",
+      "sourceUrl": "https://openai.com/index/scientific-computing-agentic-ai",
+      "sourcePlatform": "OpenAI Blog",
+      "publishTime": "2026-07-28T17:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "OpenAI"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "sys_deploy",
+      "envDimension": [
+        "tech_dev",
+        "market_demand"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "智能体",
+        "科学计算",
+        "编码代理",
+        "部署"
+      ],
+      "riskScore": 46,
+      "confidence": 68,
+      "sourceTier": "official",
+      "eventNature": "industry",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "科研编码智能体进入科学计算主流叙事，凸显对代码/数据流水线的权限与审计控制需求。",
+      "analysisReason": "来源为厂商官方博客，证据偏自我叙述。非攻击事件，但描述智能体已用于改造关键计算流程，存在误用与越权潜在影响。风险中等偏低。",
+      "impactSummary": "影响引入编码智能体的科研与工程团队；具体是否波及本地实验室影响范围待确认。",
+      "actionAdvice": "1. 对编码智能体实施最小权限与仓库写保护；2. 要求变更可审计、可回滚；3. 禁止智能体直接触达未脱敏生产科研数据。",
+      "keyEvidence": [
+        "OpenAI 发布 scientific computing + agentic AI 领域报告",
+        "称智能体用于加速基因组学等科学软件开发"
+      ]
+    },
+    {
+      "title": "Onyx Security Raises $113 Million to Control AI Agents in the Enterprise",
+      "translatedZh": "Onyx获1.13亿美元融资专攻企业AI智能体管控",
+      "summary": "SecurityWeek 报道 Onyx Security 完成 1.13 亿美元 B 轮融资，累计融资约 1.53 亿美元，方向为企业环境中 AI 智能体的控制与治理。资本市场加码“智能体管控”赛道，侧面印证企业正把智能体身份、权限与行为控制视为独立安全产品类别。",
+      "sourceUrl": "https://www.securityweek.com/onyx-security-raises-113-million-to-control-ai-agents-in-the-enterprise",
+      "sourcePlatform": "SecurityWeek",
+      "publishTime": "2026-07-30T12:29:03.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [
+        "Onyx Security"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "industry",
+      "envDimension": [
+        "market_demand",
+        "tech_dev"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "智能体管控",
+        "融资",
+        "企业安全",
+        "产业"
+      ],
+      "riskScore": 45,
+      "confidence": 74,
+      "sourceTier": "industry",
+      "eventNature": "industry",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "大额融资涌入企业 AI 智能体管控赛道，显示权限与行为治理正产品化，值得纳入产业跟踪。",
+      "analysisReason": "行业媒体融资新闻，事实要素较完整但非安全事件。影响为市场信号，短期处置压力低。保留为产业生态变化跟踪。",
+      "impactSummary": "影响企业安全采购与本地厂商对标；不直接造成系统风险，影响范围待确认。",
+      "actionAdvice": "1. 将“智能体管控”能力列入安全产品调研清单；2. 对比开源/云厂商自带管控与独立产品；3. 避免因融资热度放松自建最小权限。",
+      "keyEvidence": [
+        "报道 Onyx Security B 轮 1.13 亿美元",
+        "累计融资约 1.53 亿美元",
+        "定位控制企业 AI agents"
+      ]
+    },
+    {
+      "title": "Grabette: an open system to record robot-manipulation data",
+      "translatedZh": "Hugging Face发布Grabette机器人操作数据采集系统",
+      "summary": "Hugging Face 介绍开源系统 Grabette，用于记录机器人操作（robot-manipulation）数据，面向具身智能训练与数据闭环。机器人操作数据涉及现场环境、工艺动作乃至可能的敏感位置与影像，采集与共享方式直接关系到隐私、权限与供应链数据出境风险。该发布属产业能力更新，但对具身智能数据治理有明确关联。",
+      "sourceUrl": "https://huggingface.co/blog/grabette",
+      "sourcePlatform": "Hugging Face Blog",
+      "publishTime": "2026-07-21T00:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "多国",
+      "region": "",
+      "orgs": [
+        "Hugging Face"
+      ],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "industry",
+      "envDimension": [
+        "tech_dev",
+        "market_demand"
+      ],
+      "cultureFacet": [],
+      "tags": [
+        "机器人",
+        "具身智能",
+        "数据采集",
+        "开源"
+      ],
+      "riskScore": 44,
+      "confidence": 70,
+      "sourceTier": "primary",
+      "eventNature": "industry",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "开源机器人操作数据采集方案落地，提示具身智能训练数据在权限、隐私与共享边界上的治理需求上升。",
+      "analysisReason": "证据为厂商/社区一手博客，属能力发布而非安全事件。与机器人安全治理相关度中等偏低，保留为产业跟踪（低相关待复核）。影响取决于本地是否引入同类采集链路。",
+      "impactSummary": "主要影响开展机器人操作数据采标与训练的研发团队；本地是否部署同类系统影响范围待确认。",
+      "actionAdvice": "1. 若试点具身数据采集，预先定义影像/位置数据分级与留存策略；2. 评估开源采集链路的访问控制与脱敏；3. 将“机器人训练数据共享”纳入供应链与隐私审查清单。",
+      "keyEvidence": [
+        "Hugging Face 发布 Grabette 开源机器人操作数据记录系统",
+        "定位于 robot-manipulation 数据记录"
+      ]
+    },
+    {
+      "title": "China’s AI models have Trump’s AI world at war with itself",
+      "translatedZh": "中国模型进展加剧美国AI政策圈内部分歧",
+      "summary": "《麻省理工科技评论》报道，围绕中国人工智能模型进展，美国总统特朗普的现任与前任 AI 顾问公开互相批评，美方 AI 产业与政策圈出现明显内部分歧。事件本身非安全漏洞，但反映大国模型竞争下监管与产业路线争议升温，对跨境模型采用、评测与舆论风险有治理参考价值。",
+      "sourceUrl": "https://www.technologyreview.com/2026/07/20/1140675/chinas-ai-models-have-trumps-ai-world-at-war-with-itself",
+      "sourcePlatform": "MIT Technology Review · AI",
+      "publishTime": "2026-07-20T18:00:00.000Z",
+      "language": "en",
+      "scope": "global",
+      "country": "美国",
+      "region": "",
+      "orgs": [],
+      "dataChannel": "public_crawl",
+      "analyzedAt": "2026-07-30T16:01:20.016004Z",
+      "analyzedBy": "cursor-agent",
+      "dimension": "industry",
+      "envDimension": [
+        "policy_env",
+        "culture_diff"
+      ],
+      "cultureFacet": [
+        "regulatory_stance",
+        "media_framing"
+      ],
+      "tags": [
+        "地缘政治",
+        "模型竞争",
+        "政策分歧",
+        "舆论"
+      ],
+      "riskScore": 40,
+      "confidence": 72,
+      "sourceTier": "mainstream",
+      "eventNature": "industry",
+      "vulnId": null,
+      "cvss": null,
+      "analysisSummary": "美国 AI 政策圈因中国模型进展公开争执，显示跨境模型治理与舆论环境波动加大。",
+      "analysisReason": "主流媒体报道，事实为政治/舆论分歧而非已确认攻击。发生可能性体现为已公开言论冲突。影响偏政策与舆论层，短期应急压力有限，故风险分落在低相关待复核区间上沿。",
+      "impactSummary": "影响对美政策观察与跨境模型选型的舆论预判；对本区本地业务的直接技术冲击暂不明显，影响范围待确认。",
+      "actionAdvice": "1. 将跨境模型政策分歧纳入周态势“政策环境”观察；2. 避免仅依据单一阵营表态调整采购；3. 预留多模型切换与合规评估口径。",
+      "keyEvidence": [
+        "MIT TR 报道特朗普 AI 顾问公开互批",
+        "由头涉及中国 AI 模型进展与美方产业路线争议"
+      ]
+    }
+  ],
+  "collectMeta": {
+    "rawFile": "data/intel-raw/2026-07-30T15-58-30-789Z.json",
+    "byScope": {
+      "local": 0,
+      "domestic": 0,
+      "global": 60,
+      "other": 0
+    },
+    "droppedAtCollect": 5,
+    "sourceHealth": [
+      {
+        "name": "BleepingComputer",
+        "scope": "global",
+        "acceptedCount": 3,
+        "error": null
+      },
+      {
+        "name": "CISA Advisories",
+        "scope": "global",
+        "acceptedCount": 3,
+        "error": null
+      },
+      {
+        "name": "Dark Reading",
+        "scope": "global",
+        "acceptedCount": 3,
+        "error": null
+      },
+      {
+        "name": "FreeBuf",
+        "scope": "domestic",
+        "acceptedCount": 0,
+        "error": "HTTP 405"
+      },
+      {
+        "name": "Google AI Blog",
+        "scope": "global",
+        "acceptedCount": 5,
+        "error": null
+      },
+      {
+        "name": "Hugging Face Blog",
+        "scope": "global",
+        "acceptedCount": 2,
+        "error": null
+      },
+      {
+        "name": "MIT Technology Review · AI",
+        "scope": "global",
+        "acceptedCount": 9,
+        "error": null
+      },
+      {
+        "name": "Microsoft Security Response Center",
+        "scope": "global",
+        "acceptedCount": 0,
+        "error": null
+      },
+      {
+        "name": "NIST Cybersecurity News",
+        "scope": "global",
+        "acceptedCount": 0,
+        "error": null
+      },
+      {
+        "name": "OpenAI Blog",
+        "scope": "global",
+        "acceptedCount": 8,
+        "error": null
+      },
+      {
+        "name": "Schneier on Security",
+        "scope": "global",
+        "acceptedCount": 4,
+        "error": null
+      },
+      {
+        "name": "SecurityWeek",
+        "scope": "global",
+        "acceptedCount": 6,
+        "error": null
+      },
+      {
+        "name": "The Decoder · AI",
+        "scope": "global",
+        "acceptedCount": 6,
+        "error": null
+      },
+      {
+        "name": "The Hacker News",
+        "scope": "global",
+        "acceptedCount": 2,
+        "error": null
+      },
+      {
+        "name": "The Register · Security",
+        "scope": "global",
+        "acceptedCount": 2,
+        "error": null
+      },
+      {
+        "name": "arXiv cs.AI",
+        "scope": "global",
+        "acceptedCount": 8,
+        "error": null
+      },
+      {
+        "name": "arXiv cs.CR",
+        "scope": "global",
+        "acceptedCount": 4,
+        "error": null
+      },
+      {
+        "name": "国家网信办要闻",
+        "scope": "domestic",
+        "acceptedCount": 0,
+        "error": "HTTP 404"
+      },
+      {
+        "name": "奇安信威胁情报中心",
+        "scope": "domestic",
+        "acceptedCount": 0,
+        "error": "HTTP 404"
+      },
+      {
+        "name": "安全内参",
+        "scope": "domestic",
+        "acceptedCount": 0,
+        "error": "HTTP 404"
+      },
+      {
+        "name": "机器之心",
+        "scope": "domestic",
+        "acceptedCount": 0,
+        "error": null
+      },
+      {
+        "name": "深圳市工信局通知公告",
+        "scope": "local",
+        "acceptedCount": 0,
+        "error": "fetch failed"
+      }
+    ],
+    "domesticLocalNote": "境内(domestic+local)=0：FreeBuf 405；国家网信办/奇安信/安全内参 404；机器之心 0 条；深圳市工信局 fetch failed"
+  }
+}

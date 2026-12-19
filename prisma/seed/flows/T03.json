@@ -1,0 +1,189 @@
+{
+  "eventType": {
+    "id": "T03",
+    "code": "T03",
+    "name": "系统与网络安全应急",
+    "seq": 3,
+    "coreCapability": "漏洞利用、供应链、协议与主机加固",
+    "expertRoles": ["网络安全专家", "漏洞分析", "值班员", "企业运维"],
+    "onsiteRequired": "conditional"
+  },
+  "flow": {
+    "code": "FLOW-SYS-NET",
+    "name": "系统与网络安全应急流程",
+    "professionalGoal": "止血（封禁/隔离）→ 漏洞与供应链修复 → 复扫通过",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记告警 / 入侵迹象 / 漏洞通报来源",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "网络安全专家",
+        "actions": "定级；关联 CVE/CNVD/自研漏洞；圈定受影响资产范围",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N3",
+        "name": "响应启动",
+        "seq": 30,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "分派处置组；通知企业；必要时启动重大上报",
+        "slaFromLevel": true,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4a"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N4a",
+        "name": "应急封禁与流量处置",
+        "seq": 40,
+        "ownerRole": "handler",
+        "ownerLabel": "网络安全专家",
+        "actions": "封禁 IP/账号、隔离主机、限流、临时 WAF 规则",
+        "slaMinutes": 240,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4b"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N4b",
+        "name": "漏洞修复与加固",
+        "seq": 50,
+        "ownerRole": "handler",
+        "ownerLabel": "企业运维 + 网络安全专家",
+        "actions": "补丁、配置加固、供应链组件替换",
+        "slaMinutes": 1440,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4c"],
+        "backCodes": ["N4a"]
+      },
+      {
+        "code": "N4c",
+        "name": "复扫验证",
+        "seq": 60,
+        "ownerRole": "expert",
+        "ownerLabel": "网络安全专家",
+        "actions": "复扫 / 验证利用不可达；不通过退回修复节点",
+        "slaMinutes": 480,
+        "isGate": true,
+        "gateField": "rescan_result",
+        "gateHint": "复扫未通过不可结案，请退回「漏洞修复与加固」",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N4b"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业联系人",
+        "actions": "确认业务恢复正常",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4b", "N4c"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "入知识库；可选同步漏洞协调模块",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "vuln_id",
+      "label": "漏洞编号",
+      "type": "text",
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": [],
+      "hint": "CVE / CNVD / CNNVD / 内部编号"
+    },
+    {
+      "key": "affected_assets",
+      "label": "受影响资产清单",
+      "type": "textarea",
+      "group": "identity",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "attack_stage",
+      "label": "攻击阶段判定",
+      "type": "select",
+      "options": ["扫描探测", "漏洞利用", "权限提升", "横向移动", "数据外传", "未确认"],
+      "group": "risk",
+      "seq": 30,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "contain_actions",
+      "label": "封禁 / 隔离 / 限流措施",
+      "type": "textarea",
+      "group": "action",
+      "seq": 40,
+      "visibleNodes": ["N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4a"]
+    },
+    {
+      "key": "patch_version",
+      "label": "补丁 / 加固版本",
+      "type": "text",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4b"]
+    },
+    {
+      "key": "rescan_result",
+      "label": "复扫是否通过",
+      "type": "bool",
+      "group": "retest",
+      "seq": 60,
+      "visibleNodes": ["N4c", "N5", "N6"],
+      "requiredNodes": ["N4c"]
+    }
+  ]
+}

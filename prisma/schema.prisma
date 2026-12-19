@@ -1,0 +1,445 @@
+// AI（机器人）安全应急响应平台 · 数据模型
+// 开发使用 SQLite；上线切 Postgres 时仅需改 provider 与 DATABASE_URL。
+// 数组类型统一使用 Json（SQLite / Postgres 均兼容，避免 scalar list 限制）。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// 平台用户与角色（对应产品规划 §2 用户角色）
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  displayName  String
+  passwordHash String
+  /// leader 领导指挥席 | analyst 态势分析员 | duty 值班员 | expert 研判专家
+  /// handler 处置人员 | enterprise 企业联系人 | admin 系统管理员 | auditor 审计
+  role         String
+  /// 专业领域标签，用于按事件类型匹配专家池，Json string[]
+  expertise    Json?
+  phone        String?
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  assignedTickets Ticket[]        @relation("ticketAssignee")
+  createdTickets  Ticket[]        @relation("ticketCreator")
+  acceptedTickets Ticket[]        @relation("ticketAcceptor")
+  nodeLogs        TicketNodeLog[]
+  auditLogs       AuditLog[]
+  warnings        Warning[]
+
+  @@index([role])
+}
+
+/// 情报（态势感知核心对象，对应产品规划 §4.2）
+model Intel {
+  id             String   @id @default(cuid())
+  title          String
+  summary        String?
+  /// 正文（中文）；由分析阶段抓取原文并译为中文，控制在 5000 字以内
+  content        String?
+  /// 主材料链接（原文 URL）
+  sourceUrl      String
+  /// sourceUrl 归一化后的哈希，用于采集幂等
+  sourceUrlHash  String   @unique
+  /// 材料链接列表 Json string[]：须含 sourceUrl，可附通告/PDF/相关报道等
+  materialLinks  Json     @default("[]")
+  sourcePlatform String
+  publishTime    DateTime
+  crawlTime      DateTime @default(now())
+  language       String   @default("zh")
+  translatedZh   String?
+  /// 五维：risk_mgmt 风险管理 | model_dev 模型研发 | sys_deploy 系统部署
+  /// app_runtime 应用运行 | industry 产业生态
+  dimension      String
+  /// 环境四维（副轴）Json string[]：tech_dev | market_demand | policy_env | culture_diff
+  envDimension   Json     @default("[]")
+  /// 文化差异子标签 Json string[]：regulatory_stance | public_acceptance | ethical_debate | media_framing
+  cultureFacet   Json     @default("[]")
+  /// Json string[]
+  tags           Json
+  /// global 境外 | domestic 国内 | local 本市
+  scope          String   @default("global")
+  /// 精准提及地是否国内：true 国内 | false 境外 | null 无法判定
+  geoDomestic    Boolean?
+  /// 精准提及地·国家/超国家主体：中国、美国、欧盟、多国…
+  country        String?
+  /// 精准提及地·省份：中国省/直辖市/自治区；境外州/邦（可空）
+  province       String?
+  /// 精准提及地·地市（可空；国内尽量到地级市，如 深圳）
+  city           String?
+  /// 精准提及地·区县（可空；国内尽量到区县，如 本区）
+  district       String?
+  /// 兼容旧字段：展示优先 district > city > province；禁止写入中东/亚太等模糊大区
+  region         String?
+  /// Json string[] 涉及机构
+  orgs           Json
+  /// 严重度评分 0-100（只表示事件严重程度；相关度由采集/入库闸门负责）
+  riskScore      Int      @default(0)
+  /// 自动化研判置信度 0-100
+  confidence     Int?
+  /// official 官方 | primary 一手研究 | mainstream 主流媒体 | industry 行业媒体 | community 社区
+  sourceTier     String?
+  /// incident 事件 | vulnerability 漏洞 | policy 政策 | research 研究 | industry 产业
+  eventNature    String?
+  /// 一句话研判、依据、影响与处置建议
+  analysisSummary String?
+  analysisReason  String?
+  impactSummary   String?
+  actionAdvice    String?
+  /// Json string[]，支撑研判的 1-3 条关键事实
+  keyEvidence    Json     @default("[]")
+  /// 事件聚类键（同一事件多来源报道共享，如 openai-gpt5-jailbreak-202607）
+  eventClusterId String?
+  /// 领域预判：对齐 12 类事件类型编码 T01-T12（可空）
+  domainHint     String?
+  /// 分析溯源：分析主体（如 cursor-automation/gpt-5.6）
+  analyzedBy     String?
+  /// 分析溯源：分析批次（分析包文件名或批次号）
+  analysisBatch  String?
+  /// 发布时间是否可靠（false 表示源未提供、用采集时间兜底）
+  publishTimeReliable Boolean @default(true)
+  /// public_crawl | opinion_api | vendor_feed | manual
+  dataChannel    String   @default("public_crawl")
+  /// raw 原始 | tagged 已打标 | review 待复核 | warned 已预警 | converted 已转工单 | ignored 忽略
+  status         String   @default("tagged")
+  /// Json string[] 收藏用户 ID
+  favoritedBy    Json     @default("[]")
+  /// 漏洞舆情专项字段：主漏洞编号（多个编号放 vulnIds）
+  vulnId         String?
+  /// Json string[]：全部漏洞编号（CVE/CNVD/CNNVD 等）
+  vulnIds        Json     @default("[]")
+  /// 漏洞利用状态：unknown | poc 已有PoC | exploited 在野利用 | patched 已修复
+  vulnStatus     String?
+  /// Json string[]：受影响产品/组件（如 "Chrome <126"）
+  affectedProducts Json   @default("[]")
+  cvss           Float?
+
+  tickets  Ticket[]  @relation("ticketIntel")
+  warnings Warning[]
+
+  @@index([dimension])
+  @@index([scope])
+  @@index([publishTime])
+  @@index([status])
+  @@index([riskScore])
+  @@index([eventClusterId])
+}
+
+/// 12 类事件类型，每类绑定专属流程模板与表单字段包（§5.5 / §5.6）
+model EventType {
+  id             String @id
+  code           String @unique
+  name           String
+  seq            Int
+  coreCapability String
+  /// Json string[] 专家角色池
+  expertRoles    Json
+  /// never 不强制 | conditional 视情况 | level12 一二级默认现场
+  onsiteRequired String @default("never")
+  flowTemplateId String
+
+  flowTemplate FlowTemplate @relation(fields: [flowTemplateId], references: [id])
+  formFields   FormField[]
+  forms        FormDefinition[]
+  tickets      Ticket[]
+
+  @@index([seq])
+}
+
+/// 可复用表单（P0：节点通过 formIds 引用；建单渲染开始节点表单）
+model FormDefinition {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  description String?
+  /// 所属事件类型；空表示跨类型共用（当前种子仍按类型挂）
+  eventTypeId String?
+  /// Json string[] 字段 key 列表（有序；同一字段可出现在多张表）
+  fieldKeys   Json     @default("[]")
+  seq         Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  eventType EventType?  @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
+  fields    FormField[]
+
+  @@index([eventTypeId, seq])
+}
+
+/// 流程模板（每类一套，§5.6）
+model FlowTemplate {
+  id               String   @id @default(cuid())
+  code             String   @unique
+  name             String
+  version          Int      @default(1)
+  professionalGoal String
+  createdAt        DateTime @default(now())
+
+  nodes      FlowNode[]
+  eventTypes EventType[]
+}
+
+/// 流程节点
+model FlowNode {
+  id         String @id @default(cuid())
+  templateId String
+  /// 节点编码，如 N1 / N2_5 / N4a
+  code       String
+  name       String
+  seq        Int
+  /// 角色键：duty | expert | handler | enterprise | admin | analyst
+  ownerRole  String
+  /// 专业主责称谓，如「机器人安全专家」
+  ownerLabel String
+  actions    String
+  /// 本节点时限（分钟）；为空且 slaFromLevel=true 时按事件级别推算
+  slaMinutes Int?
+  /// 时限是否随事件级别（一级1h/二级2h/三级8h/四级24h）
+  slaFromLevel Boolean @default(false)
+  /// 硬卡点：未满足 gateField 条件不可离开
+  isGate     Boolean @default(false)
+  gateField  String?
+  /// true 该字段必须为「是」 | answered 该字段必须有明确结论（非空）
+  gateMode   String  @default("true")
+  gateHint   String?
+  /// 条件节点：不满足 conditionExpr 时自动跳过
+  isConditional  Boolean @default(false)
+  conditionExpr  String?
+  /// 并行组标识，同组节点可并行推进
+  parallelGroup  String?
+  /// Json string[] 正常后继节点
+  nextCodes      Json
+  /// Json string[] 允许退回的节点
+  backCodes      Json
+  /// 进入该节点后工单状态
+  statusOnEnter  String
+  /// 是否接报/开始节点（建单渲染其 formIds）
+  isStart        Boolean @default(false)
+  /// Json string[] 绑定的 FormDefinition.code 列表（有序）
+  formIds        Json    @default("[]")
+
+  template FlowTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, code])
+  @@index([templateId, seq])
+}
+
+/// 类型扩展字段包（§5.7），按节点控制可见与必填；可归属 FormDefinition
+model FormField {
+  id            String  @id @default(cuid())
+  eventTypeId   String
+  formId        String?
+  key           String
+  label         String
+  /// text | textarea | number | select | bool | date
+  type          String
+  /// Json string[]，select 类型的可选值
+  options       Json?
+  /// Json string[] 可见节点
+  visibleNodes  Json
+  /// Json string[] 必填节点
+  requiredNodes Json
+  seq           Int
+  /// identity | risk | action | retest | followup
+  group         String
+  hint          String?
+
+  eventType EventType       @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
+  form      FormDefinition? @relation(fields: [formId], references: [id], onDelete: SetNull)
+
+  @@unique([eventTypeId, key])
+  @@index([eventTypeId, seq])
+  @@index([formId])
+}
+
+/// 危机工单（§5.4 公共字段 + extra 扩展字段）
+model Ticket {
+  id               String    @id @default(cuid())
+  ticketNo         String    @unique
+  /// phone 电话 | self 平台自报 | intel 态势转单 | detection 检测中心通报 | other
+  reportChannel    String
+  reportTime       DateTime
+  reporterName     String?
+  reporterPhone    String?
+  reporterOrg      String?
+  enterpriseName   String
+  eventTypeId      String
+  /// 1 特别重大 | 2 重大 | 3 较大 | 4 一般
+  eventLevel       Int
+  title            String
+  description      String
+  impactAssessment String?
+  responsePlan     String?
+  status           String
+  currentNodeCode  String
+  /// 当前节点主责角色键（duty/expert/handler…），供待办池按角色过滤
+  currentOwnerRole String?
+  /// 接报发起人（不等于当前办理人）
+  createdById      String?
+  assigneeId       String?
+  /// 当前节点受理时间；空表示待受理
+  acceptedAt       DateTime?
+  acceptedById     String?
+  team             String?
+  slaDeadline      DateTime?
+  /// 扩展字段值，key 对应 FormField.key
+  extra            Json
+  /// T12 挂靠原始类型痕迹
+  originEventType  String?
+  closedAt         DateTime?
+  satisfaction     Int?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  eventType    EventType       @relation(fields: [eventTypeId], references: [id])
+  createdBy    User?           @relation("ticketCreator", fields: [createdById], references: [id])
+  assignee     User?           @relation("ticketAssignee", fields: [assigneeId], references: [id])
+  acceptedBy   User?           @relation("ticketAcceptor", fields: [acceptedById], references: [id])
+  relatedIntel Intel[]         @relation("ticketIntel")
+  nodeLogs     TicketNodeLog[]
+  attachments  Attachment[]
+
+  @@index([eventTypeId])
+  @@index([status])
+  @@index([eventLevel])
+  @@index([createdAt])
+  @@index([assigneeId])
+  @@index([acceptedAt])
+}
+
+/// 节点流转留痕
+model TicketNodeLog {
+  id         String   @id @default(cuid())
+  ticketId   String
+  nodeCode   String
+  nodeName   String
+  /// enter | complete | reject_back | timeout | switch_template | close
+  action     String
+  operatorId String?
+  remark     String?
+  payload    Json?
+  createdAt  DateTime @default(now())
+
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  operator User?  @relation(fields: [operatorId], references: [id])
+
+  @@index([ticketId, createdAt])
+}
+
+/// 证据附件（演示阶段存元数据 + 可选内联文本）
+model Attachment {
+  id        String   @id @default(cuid())
+  ticketId  String
+  nodeCode  String?
+  filename  String
+  mime      String?
+  size      Int      @default(0)
+  note      String?
+  createdAt DateTime @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+}
+
+/// 预警发布
+model Warning {
+  id          String   @id @default(cuid())
+  /// blue | yellow | orange | red
+  color       String
+  title       String
+  content     String
+  dimension   String?
+  intelId     String?
+  publishedBy String?
+  publishedAt DateTime @default(now())
+
+  intel     Intel? @relation(fields: [intelId], references: [id])
+  publisher User?  @relation(fields: [publishedBy], references: [id])
+
+  @@index([publishedAt])
+}
+
+/// 采集源白名单
+model SourceSite {
+  id        String    @id @default(cuid())
+  name      String
+  url       String    @unique
+  /// rss | html | api
+  kind      String    @default("rss")
+  scope     String    @default("global")
+  language  String    @default("en")
+  enabled   Boolean   @default(true)
+  lastRunAt DateTime?
+  lastCount Int       @default(0)
+  lastError String?
+  createdAt DateTime  @default(now())
+}
+
+/// 采集运行记录（审计用）
+model CollectRun {
+  id         String    @id @default(cuid())
+  channel    String    @default("public_crawl")
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  fetched    Int       @default(0)
+  inserted   Int       @default(0)
+  skipped    Int       @default(0)
+  failed     Int       @default(0)
+  error      String?
+
+  @@index([startedAt])
+}
+
+/// 全局审计日志
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  target    String
+  targetId  String?
+  detail    Json?
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+  @@index([target])
+}
+
+/// 宣贯简报（日/周/月）——产业治理口径，非工单 KPI 月报
+/// 日报要点格式强制约束见 src/lib/briefing-report.ts 与 docs/customer-fit-and-briefing-format.md
+model SituationReport {
+  id             String    @id @default(cuid())
+  /// daily | weekly | monthly
+  period         String
+  /// 报告覆盖区间（按 Asia/Shanghai 日历日对齐）
+  periodStart    DateTime
+  periodEnd      DateTime
+  title          String
+  /// draft | published | archived
+  status         String    @default("draft")
+  /// 受众：publicity 宣贯 | ops 运营 | leadership 领导
+  audience       String    @default("publicity")
+  /// 要点 Json BriefingPoint[]；日报 3–5 条
+  points         Json      @default("[]")
+  /// 覆盖缺口说明（缺全球、缺某环境维时必填）
+  coverageNotes  String?
+  /// 统计快照 Json（入库量、四维分布、高风险数等）
+  statsSnapshot  Json?
+  /// 开篇导语（可选，≤300 字）
+  lead           String?
+  publishedAt    DateTime?
+  publishedById  String?
+  createdById    String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([period, periodStart, audience])
+  @@index([period, status, periodStart])
+}

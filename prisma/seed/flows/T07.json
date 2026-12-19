@@ -1,0 +1,217 @@
+{
+  "eventType": {
+    "id": "T07",
+    "code": "T07",
+    "name": "工业控制与关键基础设施安全应急",
+    "seq": 7,
+    "coreCapability": "OT/IT 隔离、产线影响、厂商协同",
+    "expertRoles": ["工控安全专家", "OT 运维", "厂商工程师", "值班员", "企业生产负责人"],
+    "onsiteRequired": "level12"
+  },
+  "flow": {
+    "code": "FLOW-ICS-CI",
+    "name": "工业控制与关键基础设施应急流程",
+    "professionalGoal": "隔离优先 → OT 研判取证 → 厂商协同恢复 → 恢复验证；一级强制上报",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记 OT 系统类型、涉及产线、异常现象",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "工控安全专家",
+        "actions": "定级；评估产线影响与人身、环境风险",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N3",
+        "name": "网络 / 产线隔离确认",
+        "seq": 30,
+        "ownerRole": "handler",
+        "ownerLabel": "企业 OT 运维 + 工控安全专家",
+        "actions": "确认 IT/OT 隔离、关键网段断开",
+        "slaMinutes": 60,
+        "isGate": true,
+        "gateField": "isolation_done",
+        "gateHint": "隔离优先于细粒度取证：未完成隔离不得继续推进",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N3_5"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N3_5",
+        "name": "重大上报",
+        "seq": 35,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员 / 指挥席",
+        "actions": "一级强制上报；二级按规则上报 CNCERT、行业主管等",
+        "slaMinutes": 60,
+        "isConditional": true,
+        "conditionExpr": "level<=2",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4a"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N4a",
+        "name": "OT 研判与证据保全",
+        "seq": 40,
+        "ownerRole": "handler",
+        "ownerLabel": "工控安全专家",
+        "actions": "在隔离前提下取证，避免破坏控制安全",
+        "slaMinutes": 480,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4b"],
+        "backCodes": ["N3_5"]
+      },
+      {
+        "code": "N4b",
+        "name": "厂商协同处置",
+        "seq": 50,
+        "ownerRole": "handler",
+        "ownerLabel": "厂商工程师 + OT 运维",
+        "actions": "厂商工单、补丁或控制逻辑修改、备件更换",
+        "slaMinutes": 2880,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4c"],
+        "backCodes": ["N4a"]
+      },
+      {
+        "code": "N4c",
+        "name": "恢复验证",
+        "seq": 60,
+        "ownerRole": "expert",
+        "ownerLabel": "工控安全专家 + 生产负责人",
+        "actions": "分段恢复、安全联锁与工艺参数验证",
+        "slaMinutes": 720,
+        "isGate": true,
+        "gateField": "recovery_verify_pass",
+        "gateHint": "恢复验证未通过不得结案，须退回厂商协同处置",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N4b"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业生产负责人",
+        "actions": "确认产线可受控恢复",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4b", "N4c"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "复盘并归档上报材料",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "ot_system",
+      "label": "OT 系统类型",
+      "type": "select",
+      "options": ["SCADA", "DCS", "PLC", "HMI", "工业网关", "其他"],
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "production_impact",
+      "label": "产线影响",
+      "type": "select",
+      "options": ["全线停机", "部分停机", "降速运行", "无影响待观察"],
+      "group": "risk",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "isolation_done",
+      "label": "网络 / 产线隔离是否完成",
+      "type": "bool",
+      "group": "action",
+      "seq": 30,
+      "visibleNodes": ["N3", "N3_5", "N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N3"],
+      "hint": "硬卡点字段"
+    },
+    {
+      "key": "report_done",
+      "label": "重大上报记录",
+      "type": "textarea",
+      "group": "action",
+      "seq": 40,
+      "visibleNodes": ["N3_5", "N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N3_5"],
+      "hint": "上报对象、时间、受理编号"
+    },
+    {
+      "key": "vendor_ticket",
+      "label": "厂商工单号",
+      "type": "text",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4b"]
+    },
+    {
+      "key": "vendor_support",
+      "label": "厂商支援情况",
+      "type": "textarea",
+      "group": "action",
+      "seq": 60,
+      "visibleNodes": ["N4b", "N4c", "N5", "N6"],
+      "requiredNodes": []
+    },
+    {
+      "key": "recovery_verify_pass",
+      "label": "恢复验证是否通过",
+      "type": "bool",
+      "group": "retest",
+      "seq": 70,
+      "visibleNodes": ["N4c", "N5", "N6"],
+      "requiredNodes": ["N4c"]
+    }
+  ]
+}

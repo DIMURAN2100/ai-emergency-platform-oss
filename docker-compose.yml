@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aiser
+      POSTGRES_PASSWORD: aiser_dev_pass
+      POSTGRES_DB: aiser
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aiser']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      DATABASE_URL: postgresql://aiser:aiser_dev_pass@db:5432/aiser?schema=public
+      AUTH_SECRET: change-me-in-production-use-long-random-string
+      INGEST_TOKEN: dev-ingest-token-change-me
+      INGEST_ENDPOINT: http://app:3000/api/intel/ingest
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

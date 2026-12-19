@@ -1,0 +1,161 @@
+{
+  "eventType": {
+    "id": "T12",
+    "code": "T12",
+    "name": "其他新型安全应急",
+    "seq": 12,
+    "coreCapability": "动态匹配：快速分型后挂靠既有类型或启用实验模板",
+    "expertRoles": ["值班员", "研判专家", "相关领域专家（挂靠后确定）"],
+    "onsiteRequired": "conditional"
+  },
+  "flow": {
+    "code": "FLOW-OTHER-NOVEL",
+    "name": "其他新型安全应急流程",
+    "professionalGoal": "快速登记 → 强制二次分型或挂靠 → 转入对应类型流程，或走实验模板",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记现象并标记「待分型」",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "二次分型 / 挂靠决策",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "选择挂靠 T01–T11 之一，或启用实验模板；须写明理由",
+        "slaFromLevel": true,
+        "isGate": true,
+        "gateField": "attach_to_type",
+        "gateMode": "answered",
+        "gateHint": "必须先完成挂靠决策：选择目标类型或「实验模板」，并填写分类理由",
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3X"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N3X",
+        "name": "响应启动（实验模板）",
+        "seq": 30,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "仅在选择实验模板时执行：分派专家并明确定制检查项",
+        "slaFromLevel": true,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4X"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N4X",
+        "name": "定制处置",
+        "seq": 40,
+        "ownerRole": "handler",
+        "ownerLabel": "指定领域专家",
+        "actions": "按管理员预置的实验检查项开展处置并记录",
+        "slaMinutes": 1440,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N3X"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业联系人",
+        "actions": "确认处置结果",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4X"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "复盘并建议是否升格为新的正式事件类型",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "temp_classify_reason",
+      "label": "临时分类 / 无法归类理由",
+      "type": "textarea",
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "attach_to_type",
+      "label": "挂靠类型",
+      "type": "select",
+      "options": [
+        "T01 模型与算法安全",
+        "T02 数据与隐私安全",
+        "T03 系统与网络安全",
+        "T04 内容与社会安全",
+        "T05 机器人安全",
+        "T06 无人机及无人系统",
+        "T07 工业控制与关键基础设施",
+        "T08 车联网与智能网联",
+        "T09 智能硬件与物联网",
+        "T10 伦理与合规安全",
+        "T11 前沿 AI 异常与失控",
+        "实验模板（暂不挂靠）"
+      ],
+      "group": "risk",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"],
+      "hint": "硬卡点字段：选择挂靠类型后可执行模板切换"
+    },
+    {
+      "key": "custom_checklist",
+      "label": "实验模板定制检查项",
+      "type": "textarea",
+      "group": "action",
+      "seq": 30,
+      "visibleNodes": ["N3X", "N4X", "N5", "N6"],
+      "requiredNodes": []
+    },
+    {
+      "key": "promote_new_type",
+      "label": "是否建议升格为正式类型",
+      "type": "bool",
+      "group": "retest",
+      "seq": 40,
+      "visibleNodes": ["N6", "N7"],
+      "requiredNodes": []
+    }
+  ]
+}

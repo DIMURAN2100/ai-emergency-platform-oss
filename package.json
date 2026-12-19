@@ -1,0 +1,56 @@
+{
+  "name": "ai-emergency-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI（机器人）安全应急响应平台",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:sync": "tsx prisma/seed.ts",
+    "db:fix-json": "tsx scripts/fix-json-columns.ts",
+    "db:seed:demo": "tsx prisma/seed.ts",
+    "db:clear-demo": "tsx scripts/clear-demo-data.ts",
+    "db:reset": "node -e \"console.error('已禁用 db:reset，避免清空真实数据。请用: npm run db:push && npm run db:sync'); process.exit(1)\"",
+    "collect": "tsx scripts/collect.ts",
+    "collect:raw": "tsx scripts/collect-raw.ts",
+    "collect:bodies": "tsx scripts/collect-bodies.ts",
+    "collect:search": "tsx scripts/collect-search-supplement.ts",
+    "collect:github": "tsx scripts/collect-to-github.ts",
+    "ingest:analyzed": "tsx scripts/ingest-analyzed.ts",
+    "sync:intel": "tsx scripts/sync-intel-from-github.ts",
+    "import:inbox": "tsx scripts/import-inbox.ts",
+    "sources:upsert": "tsx scripts/upsert-sources.ts",
+    "intel:backfill-zh": "tsx scripts/backfill-zh-from-analyzed.ts",
+    "intel:backfill-geo": "tsx scripts/backfill-geo-orgs.ts",
+    "intel:backfill-analysis": "tsx scripts/backfill-analysis-metadata.ts",
+    "docs:vendor-fields": "node scripts/dump-intel-samples-for-vendor.mjs && python scripts/export-intel-field-spec.py",
+    "collect:fetch-bodies": "tsx scripts/fetch-raw-bodies.ts"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.3.1",
+    "echarts": "^5.6.0",
+    "echarts-for-react": "^3.0.6",
+    "exceljs": "^4.4.0",
+    "jose": "^5.9.6",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "prisma": "^6.3.1",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

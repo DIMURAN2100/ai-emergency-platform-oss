@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 5,
+  "description": "RSS 保权威底盘；检索补盲覆盖国内政策、欧盟治理、以色列网安、日韩机器人/AI（P1）。平台「采集源管理」页可读本配置。preferScope=domestic_first。",
+  "defaults": {
+    "perQueryLimit": 5,
+    "maxSearchItems": 32,
+    "preferScope": "domestic_first",
+    "domesticSearchMin": 10,
+    "localSearchMin": 2,
+    "agentHint": "执行补盲时优先跑 scopeHint=domestic/local 的查询（至少各满足 domesticSearchMin/localSearchMin），再补全球英文查询；全球条目可过半但不得挤掉已命中的国内/本地新 URL。"
+  },
+  "watchlistOrgs": [
+    {
+      "name": "OpenAI",
+      "aliases": [
+        "OpenAI"
+      ],
+      "category": "ai-lab",
+      "region": "global",
+      "note": "有官方/镜像 RSS；检索补安全与产品动态"
+    },
+    {
+      "name": "Anthropic",
+      "aliases": [
+        "Anthropic",
+        "Claude"
+      ],
+      "category": "ai-lab",
+      "region": "global"
+    },
+    {
+      "name": "Google DeepMind",
+      "aliases": [
+        "DeepMind",
+        "Google DeepMind",
+        "Gemini"
+      ],
+      "category": "ai-lab",
+      "region": "global"
+    },
+    {
+      "name": "Meta AI",
+      "aliases": [
+        "Meta AI",
+        "Llama"
+      ],
+      "category": "ai-lab",
+      "region": "global"
+    },
+    {
+      "name": "NVIDIA",
+      "aliases": [
+        "NVIDIA",
+        "Nvidia",
+        "Isaac",
+        "Jetson"
+      ],
+      "category": "chip-robot",
+      "region": "global"
+    },
+    {
+      "name": "Microsoft",
+      "aliases": [
+        "Microsoft",
+        "Azure AI",
+        "Copilot"
+      ],
+      "category": "cloud-ai",
+      "region": "global"
+    },
+    {
+      "name": "Amazon / AWS",
+      "aliases": [
+        "Amazon Robotics",
+        "AWS",
+        "Amazon"
+      ],
+      "category": "cloud-robot",
+      "region": "global"
+    },
+    {
+      "name": "Boston Dynamics",
+      "aliases": [
+        "Boston Dynamics",
+        "Spot",
+        "Atlas",
+        "Stretch"
+      ],
+      "category": "humanoid-robot",
+      "region": "global",
+      "note": "无稳定官方 RSS，靠检索+行业媒体"
+    },
+    {
+      "name": "Figure AI",
+      "aliases": [
+        "Figure AI",
+        "Figure"
+      ],
+      "category": "humanoid-robot",
+      "region": "global"
+    },
+    {
+      "name": "Tesla Optimus",
+      "aliases": [
+        "Tesla",
+        "Optimus",
+        "Tesla Bot"
+      ],
+      "category": "humanoid-robot",
+      "region": "global"
+    },
+    {
+      "name": "Agility Robotics",
+      "aliases": [
+        "Agility Robotics",
+        "Digit"
+      ],
+      "category": "humanoid-robot",
+      "region": "global"
+    },
+    {
+      "name": "Apptronik",
+      "aliases": [
+        "Apptronik",
+        "Apollo"
+      ],
+      "category": "humanoid-robot",
+      "region": "global"
+    },
+    {
+      "name": "1X Technologies",
+      "aliases": [
+        "1X",
+        "1X Technologies",
+        "NEO"
+      ],
+      "category": "humanoid-robot",
+      "region": "global"
+    },
+    {
+      "name": "Sanctuary AI",
+      "aliases": [
+        "Sanctuary AI",
+        "Phoenix"
+      ],
+      "category": "humanoid-robot",
+      "region": "global"
+    },
+    {
+      "name": "SoftBank Robotics",
+      "aliases": [
+        "SoftBank Robotics",
+        "Pepper",
+        "NAO"
+      ],
+      "category": "service-robot",
+      "region": "global"
+    },
+    {
+      "name": "ABB Robotics",
+      "aliases": [
+        "ABB Robotics",
+        "ABB"
+      ],
+      "category": "industrial-robot",
+      "region": "global"
+    },
+    {
+      "name": "Fanuc",
+      "aliases": [
+        "Fanuc",
+        "FANUC"
+      ],
+      "category": "industrial-robot",
+      "region": "japan",
+      "note": "无稳定公开 RSS，靠检索+工业厂商检索式"
+    },
+    {
+      "name": "KUKA",
+      "aliases": [
+        "KUKA"
+      ],
+      "category": "industrial-robot",
+      "region": "global"
+    },
+    {
+      "name": "Yaskawa",
+      "aliases": [
+        "Yaskawa",
+        "Motoman"
+      ],
+      "category": "industrial-robot",
+      "region": "global"
+    },
+    {
+      "name": "Universal Robots",
+      "aliases": [
+        "Universal Robots",
+        "UR"
+      ],
+      "category": "cobot",
+      "region": "global"
+    },
+    {
+      "name": "Physical Intelligence",
+      "aliases": [
+        "Physical Intelligence",
+        "π0",
+        "pi0"
+      ],
+      "category": "embodied-ai",
+      "region": "global"
+    },
+    {
+      "name": "Skild AI",
+      "aliases": [
+        "Skild AI"
+      ],
+      "category": "embodied-ai",
+      "region": "global"
+    },
+    {
+      "name": "宇树科技 Unitree",
+      "aliases": [
+        "Unitree",
+        "宇树",
+        "宇树科技"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "优必选 UBTECH",
+      "aliases": [
+        "UBTECH",
+        "优必选",
+        "Walker"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "智元机器人 AgiBot",
+      "aliases": [
+        "AgiBot",
+        "智元",
+        "智元机器人"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "傅利叶 Fourier",
+      "aliases": [
+        "Fourier",
+        "傅利叶",
+        "GR-1",
+        "GR-2"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "银河通用 Galbot",
+      "aliases": [
+        "Galbot",
+        "银河通用"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "乐聚机器人",
+      "aliases": [
+        "乐聚",
+        "Leju"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "加速进化 LimX",
+      "aliases": [
+        "LimX",
+        "加速进化"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "达闼 CloudMinds",
+      "aliases": [
+        "CloudMinds",
+        "达闼"
+      ],
+      "category": "service-robot",
+      "region": "china"
+    },
+    {
+      "name": "极智嘉 Geek+",
+      "aliases": [
+        "Geek+",
+        "极智嘉"
+      ],
+      "category": "logistics-robot",
+      "region": "china"
+    },
+    {
+      "name": "华为",
+      "aliases": [
+        "华为",
+        "Huawei",
+        "盘古"
+      ],
+      "category": "ai-cloud",
+      "region": "china"
+    },
+    {
+      "name": "百度",
+      "aliases": [
+        "百度",
+        "Baidu",
+        "文心",
+        "Apollo"
+      ],
+      "category": "ai-cloud",
+      "region": "china"
+    },
+    {
+      "name": "阿里",
+      "aliases": [
+        "阿里",
+        "Alibaba",
+        "通义",
+        "达摩院"
+      ],
+      "category": "ai-cloud",
+      "region": "china"
+    },
+    {
+      "name": "腾讯",
+      "aliases": [
+        "腾讯",
+        "Tencent",
+        "混元"
+      ],
+      "category": "ai-cloud",
+      "region": "china"
+    },
+    {
+      "name": "小米机器人",
+      "aliases": [
+        "小米",
+        "Xiaomi",
+        "CyberOne"
+      ],
+      "category": "humanoid-robot",
+      "region": "china"
+    },
+    {
+      "name": "Mistral AI",
+      "aliases": [
+        "Mistral",
+        "Mistral AI"
+      ],
+      "category": "ai-lab",
+      "region": "eu",
+      "note": "无稳定官 RSS，靠检索"
+    },
+    {
+      "name": "Aleph Alpha",
+      "aliases": [
+        "Aleph Alpha"
+      ],
+      "category": "ai-lab",
+      "region": "eu"
+    },
+    {
+      "name": "SAP",
+      "aliases": [
+        "SAP",
+        "SAP AI"
+      ],
+      "category": "enterprise-ai",
+      "region": "eu"
+    },
+    {
+      "name": "Siemens",
+      "aliases": [
+        "Siemens",
+        "Siemens Digital Industries"
+      ],
+      "category": "industrial-robot",
+      "region": "eu",
+      "note": "有官方 Blog RSS"
+    },
+    {
+      "name": "Bosch",
+      "aliases": [
+        "Bosch",
+        "Bosch Rexroth"
+      ],
+      "category": "industrial-robot",
+      "region": "eu"
+    },
+    {
+      "name": "Thales",
+      "aliases": [
+        "Thales"
+      ],
+      "category": "cyber-defense",
+      "region": "eu"
+    },
+    {
+      "name": "ASML",
+      "aliases": [
+        "ASML"
+      ],
+      "category": "chip",
+      "region": "eu"
+    },
+    {
+      "name": "Mobileye",
+      "aliases": [
+        "Mobileye"
+      ],
+      "category": "autonomous",
+      "region": "israel"
+    },
+    {
+      "name": "Check Point",
+      "aliases": [
+        "Check Point",
+        "Checkpoint"
+      ],
+      "category": "cyber",
+      "region": "israel",
+      "note": "Research RSS 已接入"
+    },
+    {
+      "name": "CyberArk",
+      "aliases": [
+        "CyberArk"
+      ],
+      "category": "cyber",
+      "region": "israel",
+      "note": "Blog RSS 已接入"
+    },
+    {
+      "name": "Wiz",
+      "aliases": [
+        "Wiz"
+      ],
+      "category": "cloud-security",
+      "region": "israel",
+      "note": "无稳定 RSS，靠检索"
+    },
+    {
+      "name": "Claroty",
+      "aliases": [
+        "Claroty",
+        "Team82"
+      ],
+      "category": "ot-iot",
+      "region": "israel"
+    },
+    {
+      "name": "Armis",
+      "aliases": [
+        "Armis"
+      ],
+      "category": "ot-iot",
+      "region": "israel"
+    },
+    {
+      "name": "NEURA Robotics",
+      "aliases": [
+        "NEURA Robotics",
+        "NEURA"
+      ],
+      "category": "humanoid-robot",
+      "region": "eu"
+    },
+    {
+      "name": "Agile Robots",
+      "aliases": [
+        "Agile Robots"
+      ],
+      "category": "industrial-robot",
+      "region": "eu"
+    },
+    {
+      "name": "Hyundai Robotics",
+      "aliases": [
+        "Hyundai Robotics",
+        "Hyundai Robot",
+        "현대로봇"
+      ],
+      "category": "industrial-robot",
+      "region": "korea",
+      "note": "无稳定公开 RSS，靠检索"
+    },
+    {
+      "name": "Samsung",
+      "aliases": [
+        "Samsung",
+        "Samsung AI",
+        "Samsung Electronics"
+      ],
+      "category": "ai-chip",
+      "region": "korea",
+      "note": "Newsroom AI tag RSS 已接入"
+    },
+    {
+      "name": "Doosan Robotics",
+      "aliases": [
+        "Doosan Robotics",
+        "Doosan"
+      ],
+      "category": "cobot",
+      "region": "korea"
+    }
+  ],
+  "queries": [
+    {
+      "id": "ai-policy-cn",
+      "label": "国内AI治理政策",
+      "scopeHint": "domestic",
+      "expression": "(人工智能|生成式人工智能|大模型|拟人化互动)&(管理办法|安全评估|备案|网信办|合规|监管|治理|标识)",
+      "enabled": true
+    },
+    {
+      "id": "ai-social-risk",
+      "label": "AI社会面风险",
+      "scopeHint": "domestic",
+      "expression": "(人工智能|大模型|智能体)&(深度伪造|换脸|诈骗|谣言|反诈|算法杀熟|数据喂毒|deepfake|人工智能安全|治理)",
+      "enabled": true
+    },
+    {
+      "id": "ai-security-cn",
+      "label": "国内AI安全事件",
+      "scopeHint": "domestic",
+      "expression": "(大模型|智能体|Agent|LLM)&(越狱|提示注入|数据投毒|供应链|漏洞|失控|越权|沙箱逃逸|安全)",
+      "enabled": true
+    },
+    {
+      "id": "ai-vendors-cn",
+      "label": "国内AI厂商安全合规",
+      "scopeHint": "domestic",
+      "expression": "(华为|百度|阿里|腾讯|字节|智谱|月之暗面|DeepSeek|商汤|科大讯飞)&(大模型|人工智能)&(安全|备案|漏洞|合规|开源|评测)",
+      "enabled": true
+    },
+    {
+      "id": "robot-china-vendors",
+      "label": "国内人形机器人厂商",
+      "scopeHint": "domestic",
+      "expression": "(宇树|优必选|智元|傅利叶|银河通用|乐聚|加速进化|达闼|小米机器人|Unitree|UBTECH|AgiBot)&(人形机器人|具身智能|量产|出海|安全|召回|融资|标准)",
+      "enabled": true
+    },
+    {
+      "id": "robot-safety",
+      "label": "机器人安全事件",
+      "scopeHint": "domestic",
+      "expression": "(机器人|人形机器人|协作机器人|机器狗|具身)&(伤人|失控|碰撞|召回|功能安全|信息安全|远程劫持|漏洞|标准)",
+      "enabled": true
+    },
+    {
+      "id": "robot-industry-hot",
+      "label": "机器人产业热点",
+      "scopeHint": "domestic",
+      "expression": "(机器人|机器狗|具身智能|人形机器人)&(出海|融资|量产|标准|安全事故|召回|竞赛|政策)",
+      "enabled": true
+    },
+    {
+      "id": "local-shenzhen",
+      "label": "本地",
+      "scopeHint": "local",
+      "expression": "深圳&(人工智能|机器人|大模型|智能体|具身)&(安全|应急|产业|政策|监管|检测|专项)",
+      "enabled": true
+    },
+    {
+      "id": "local-shenzhen-policy",
+      "label": "本地 AI 机器人政策细则",
+      "scopeHint": "local",
+      "expression": "深圳&(人工智能|机器人)&(若干措施|实施细则|白皮书|安全检测|应急响应|扶持|专项资金)",
+      "enabled": true
+    },
+    {
+      "id": "ai-security-global-en",
+      "label": "全球AI安全核心(英)",
+      "scopeHint": "global",
+      "expression": "(AI OR LLM OR \"AI agent\" OR MCP)&(jailbreak OR \"prompt injection\" OR \"data poisoning\" OR \"supply chain\" OR CVE OR exploit OR \"model theft\")",
+      "enabled": true
+    },
+    {
+      "id": "ai-policy-global-en",
+      "label": "全球AI政策标准(英)",
+      "scopeHint": "global",
+      "expression": "(\"AI Act\" OR NIST OR CISA OR \"executive order\" OR ISO/IEC)&(AI OR artificial intelligence)&(regulation OR safety OR governance OR standard)",
+      "enabled": true
+    },
+    {
+      "id": "robot-safety-global-en",
+      "label": "全球机器人安全(英)",
+      "scopeHint": "global",
+      "expression": "(robot OR humanoid OR \"Boston Dynamics\" OR Unitree OR Figure OR Optimus OR Agility)&(CVE OR vulnerability OR hack OR recall OR \"functional safety\" OR accident OR OTA)",
+      "enabled": true
+    },
+    {
+      "id": "robot-humanoid-vendors-en",
+      "label": "人形机器人厂商动态(英)",
+      "scopeHint": "global",
+      "expression": "(\"Figure AI\" OR \"Boston Dynamics\" OR \"Agility Robotics\" OR Apptronik OR \"1X Technologies\" OR \"Sanctuary AI\" OR Optimus OR Tesla)&(humanoid OR robot)&(funding OR launch OR factory OR safety OR partnership OR recall)",
+      "enabled": true
+    },
+    {
+      "id": "robot-industrial-vendors-en",
+      "label": "工业/协作机器人厂商(英)",
+      "scopeHint": "global",
+      "expression": "(ABB OR Fanuc OR KUKA OR Yaskawa OR \"Universal Robots\" OR Kawasaki OR Hyundai OR \"Doosan Robotics\" OR Siemens OR Bosch) AND (robot OR cobot) AND (security OR vulnerability OR recall OR standard OR factory)",
+      "enabled": true
+    },
+    {
+      "id": "ai-watchlist-orgs",
+      "label": "重点企业安全动态",
+      "scopeHint": "global",
+      "expression": "(OpenAI OR Anthropic OR NVIDIA OR \"Figure AI\" OR \"Boston Dynamics\" OR Unitree OR 宇树 OR 优必选 OR 智元 OR Mistral OR Siemens OR \"Check Point\" OR CyberArk OR Wiz OR Mobileye) AND (security OR safety OR vulnerability OR recall OR partnership OR funding OR 安全 OR 漏洞 OR 融资)",
+      "enabled": true
+    },
+    {
+      "id": "ai-security-core",
+      "label": "AI安全核心事件",
+      "scopeHint": "global",
+      "expression": "(AI|LLM|agent|大模型|智能体)&(越狱|提示注入|数据投毒|模型窃取|供应链攻击|越权|失控|jailbreak|prompt injection|data poisoning)",
+      "enabled": true
+    },
+    {
+      "id": "eu-ai-act-nis2",
+      "label": "欧盟AI治理与NIS2",
+      "scopeHint": "global",
+      "expression": "(\"AI Act\" OR \"AI Office\" OR NIS2 OR \"Cyber Resilience Act\" OR ENISA OR GPAI) AND (AI OR robot OR cybersecurity OR compliance OR regulation)",
+      "enabled": true
+    },
+    {
+      "id": "eu-ai-vendors",
+      "label": "欧系AI与工业厂商",
+      "scopeHint": "global",
+      "expression": "(Mistral OR \"Aleph Alpha\" OR SAP OR Siemens OR Bosch OR Thales OR ASML OR \"NEURA Robotics\" OR \"Agile Robots\") AND (AI OR LLM OR robot OR OT OR security OR safety OR funding OR regulation OR partnership OR vulnerability)",
+      "enabled": true
+    },
+    {
+      "id": "israel-cyber-ai",
+      "label": "以色列网安与AI",
+      "scopeHint": "global",
+      "expression": "(\"Check Point\" OR CyberArk OR Wiz OR Claroty OR Armis OR Mobileye) AND (AI OR LLM OR robot OR OT OR vulnerability OR breach OR research OR funding OR security)",
+      "enabled": true
+    },
+    {
+      "id": "japan-robot-ai",
+      "label": "日本机器人与AI",
+      "scopeHint": "global",
+      "expression": "(Fanuc OR Yaskawa OR SoftBank OR NEDO OR METI OR Japan OR Tokyo) AND (robot OR cobot OR AI OR LLM OR humanoid) AND (security OR safety OR vulnerability OR recall OR standard OR factory OR funding OR regulation)",
+      "enabled": true
+    },
+    {
+      "id": "korea-robot-ai",
+      "label": "韩国机器人与AI",
+      "scopeHint": "global",
+      "expression": "(Hyundai OR Samsung OR \"Doosan Robotics\" OR Korea OR Seoul) AND (robot OR cobot OR AI OR LLM OR semiconductor) AND (security OR safety OR vulnerability OR funding OR partnership OR regulation OR factory)",
+      "enabled": true
+    },
+    {
+      "id": "google-tag-threat",
+      "label": "Google威胁研究TAG",
+      "scopeHint": "global",
+      "expression": "(\"Threat Analysis Group\" OR \"Google TAG\" OR \"Google Security Blog\") AND (AI OR APT OR malware OR vulnerability OR espionage OR \"supply chain\")",
+      "enabled": true
+    }
+  ]
+}

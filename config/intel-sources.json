@@ -1,0 +1,923 @@
+{
+  "schemaVersion": 4,
+  "description": "RSS 白名单：全球 AI/机器人产业安全态势。已含欧美以（P0）+ 日韩法与安全研究补强（P1：CyberScoop/Google Safety/Yaskawa/Le Monde/Numerama/Samsung/SoftBank/Nikkei/Japan Times 等）。国内权威官网 RSS 多不可用时叠加中文媒体 + intel-search-queries 检索补齐。",
+  "retiredNames": [
+    "安全内参",
+    "奇安信威胁情报中心",
+    "机器之心",
+    "国家网信办要闻",
+    "深圳市工信局通知公告",
+    "Help Net Security"
+  ],
+  "sources": [
+    {
+      "name": "The Register · Security",
+      "url": "https://www.theregister.com/security/headlines.atom",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "vuln"
+      ]
+    },
+    {
+      "name": "SecurityWeek",
+      "url": "https://www.securityweek.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "vuln"
+      ]
+    },
+    {
+      "name": "Schneier on Security",
+      "url": "https://www.schneier.com/feed/atom/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "policy"
+      ]
+    },
+    {
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "name": "Google Project Zero",
+      "url": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "vuln",
+        "research"
+      ]
+    },
+    {
+      "name": "AWS Security Blog",
+      "url": "https://aws.amazon.com/blogs/security/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "cloud"
+      ]
+    },
+    {
+      "name": "The Decoder · AI",
+      "url": "https://the-decoder.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "industry"
+      ]
+    },
+    {
+      "name": "VentureBeat · AI",
+      "url": "https://venturebeat.com/category/ai/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "industry"
+      ]
+    },
+    {
+      "name": "Wired · Artificial Intelligence",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "policy",
+        "culture"
+      ]
+    },
+    {
+      "name": "MIT Technology Review · AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "research",
+        "policy"
+      ]
+    },
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "opensource"
+      ]
+    },
+    {
+      "name": "OpenAI Blog",
+      "url": "https://openai.com/blog/rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "vendor"
+      ]
+    },
+    {
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/rss/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "vendor"
+      ]
+    },
+    {
+      "name": "DeepMind Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "research"
+      ]
+    },
+    {
+      "name": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "chip",
+        "industry"
+      ]
+    },
+    {
+      "name": "NVIDIA · Robotics",
+      "url": "https://blogs.nvidia.com/blog/category/robotics/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor",
+        "industry"
+      ]
+    },
+    {
+      "name": "AWS Robotics Blog",
+      "url": "https://aws.amazon.com/blogs/robotics/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "cloud",
+        "industry"
+      ]
+    },
+    {
+      "name": "Meta AI Blog (mirror)",
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "vendor"
+      ]
+    },
+    {
+      "name": "Anthropic News (mirror)",
+      "url": "https://raw.githubusercontent.com/taobojlen/anthropic-rss-feed/main/anthropic_news_rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "vendor",
+        "safety"
+      ]
+    },
+    {
+      "name": "IEEE Spectrum · Robotics",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "research"
+      ]
+    },
+    {
+      "name": "Robohub",
+      "url": "https://robohub.org/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industry"
+      ]
+    },
+    {
+      "name": "New Atlas · Robotics",
+      "url": "https://newatlas.com/robotics/index.rss",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industry"
+      ]
+    },
+    {
+      "name": "TechXplore · Robotics",
+      "url": "https://techxplore.com/rss-feed/robotics-news/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "research"
+      ]
+    },
+    {
+      "name": "Robotics & Automation News",
+      "url": "https://roboticsandautomationnews.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industry"
+      ]
+    },
+    {
+      "name": "Unite.AI · Robotics",
+      "url": "https://www.unite.ai/category/robotics/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "ai",
+        "industry"
+      ]
+    },
+    {
+      "name": "MIT News · Robotics",
+      "url": "https://news.mit.edu/topic/mitrobotics-rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "research"
+      ]
+    },
+    {
+      "name": "ScienceDaily · Robotics",
+      "url": "https://www.sciencedaily.com/rss/computers_math/robotics.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "research"
+      ]
+    },
+    {
+      "name": "The Guardian · Robots",
+      "url": "https://www.theguardian.com/technology/robots/rss",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "culture",
+        "policy"
+      ]
+    },
+    {
+      "name": "Singularity Hub",
+      "url": "https://singularityhub.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "robot",
+        "industry"
+      ]
+    },
+    {
+      "name": "Robotics Tomorrow",
+      "url": "https://www.roboticstomorrow.com/rss/news",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industry"
+      ]
+    },
+    {
+      "name": "Asian Robotics Review",
+      "url": "https://asianroboticsreview.com/feed",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industry",
+        "asia"
+      ]
+    },
+    {
+      "name": "Cobot Trends",
+      "url": "https://www.cobottrends.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industry"
+      ]
+    },
+    {
+      "name": "MassRobotics News",
+      "url": "https://www.massrobotics.org/news/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industry",
+        "ecosystem"
+      ]
+    },
+    {
+      "name": "Rodney Brooks Blog",
+      "url": "https://rodneybrooks.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "research",
+        "opinion"
+      ]
+    },
+    {
+      "name": "Robotiq Blog",
+      "url": "https://blog.robotiq.com/rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor",
+        "cobot"
+      ]
+    },
+    {
+      "name": "Clearpath Robotics",
+      "url": "https://clearpathrobotics.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor"
+      ]
+    },
+    {
+      "name": "Kawasaki Robotics",
+      "url": "https://kawasakirobotics.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor",
+        "industrial"
+      ]
+    },
+    {
+      "name": "Robotnik",
+      "url": "https://robotnik.eu/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor"
+      ]
+    },
+    {
+      "name": "Geek+ Robotics Blog",
+      "url": "https://blog.geekplus.com/en/robotics-blog/rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor",
+        "china"
+      ]
+    },
+    {
+      "name": "arXiv cs.AI",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "research",
+        "ai"
+      ]
+    },
+    {
+      "name": "arXiv cs.CR",
+      "url": "https://rss.arxiv.org/rss/cs.CR",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "research",
+        "security"
+      ]
+    },
+    {
+      "name": "arXiv cs.RO",
+      "url": "https://rss.arxiv.org/rss/cs.RO",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "research",
+        "robot"
+      ]
+    },
+    {
+      "name": "CISA Advisories",
+      "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "policy",
+        "vuln"
+      ]
+    },
+    {
+      "name": "NIST Cybersecurity News",
+      "url": "https://www.nist.gov/news-events/cybersecurity/rss.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "policy",
+        "standard"
+      ]
+    },
+    {
+      "name": "Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/blog/feed",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "vuln",
+        "vendor"
+      ]
+    },
+    {
+      "name": "安全客",
+      "url": "https://api.anquanke.com/data/v1/rss",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "name": "嘶吼",
+      "url": "https://www.4hou.com/feed",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "name": "腾讯玄武实验室",
+      "url": "https://xlab.tencent.com/cn/atom.xml",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "security",
+        "research"
+      ]
+    },
+    {
+      "name": "SecWiki News",
+      "url": "https://www.sec-wiki.com/news/rss",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "name": "华为安全通告",
+      "url": "https://www.huawei.com/cn/rss-feeds/psirt/rss",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "vuln",
+        "vendor"
+      ],
+      "note": "部分云出口对 Node fetch 返回 403；curl 可达时仍保留"
+    },
+    {
+      "name": "FreeBuf",
+      "url": "https://www.freebuf.com/feed",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "security"
+      ],
+      "enabled": false,
+      "note": "持续 HTTP 405，暂时禁用，避免空跑"
+    },
+    {
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "ai",
+        "industry"
+      ]
+    },
+    {
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "ai",
+        "industry"
+      ]
+    },
+    {
+      "name": "极客公园",
+      "url": "https://www.geekpark.net/rss",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "ai",
+        "industry"
+      ]
+    },
+    {
+      "name": "Solidot",
+      "url": "https://www.solidot.org/index.rss",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "security",
+        "tech"
+      ]
+    },
+    {
+      "name": "蓝点网",
+      "url": "https://www.landiannews.com/feed",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "security",
+        "tech"
+      ]
+    },
+    {
+      "name": "钛媒体",
+      "url": "https://www.tmtpost.com/rss.xml",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "industry",
+        "ai"
+      ]
+    },
+    {
+      "name": "开源中国资讯",
+      "url": "https://www.oschina.net/news/rss",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "opensource",
+        "security"
+      ]
+    },
+    {
+      "name": "Synced Review",
+      "url": "https://syncedreview.com/feed/",
+      "scope": "domestic",
+      "language": "en",
+      "tags": [
+        "ai",
+        "research"
+      ],
+      "note": "机器之心英文站，补国内 AI 研究动态"
+    },
+    {
+      "name": "36氪",
+      "url": "https://36kr.com/feed",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "industry",
+        "ai"
+      ]
+    },
+    {
+      "name": "cnBeta",
+      "url": "https://www.cnbeta.com.tw/backend.php",
+      "scope": "domestic",
+      "language": "zh",
+      "tags": [
+        "tech",
+        "ai"
+      ]
+    },
+    {
+      "name": "深圳市发改委产业发展",
+      "url": "http://fgw.sz.gov.cn/rss_cyfz/cyfzrss_15707.xml",
+      "scope": "local",
+      "language": "zh",
+      "tags": [
+        "policy",
+        "industry"
+      ],
+      "note": "HTTPS 证书与 Node fetch 不兼容，暂用 HTTP；本地源不做关键词预筛"
+    },
+    {
+      "name": "深圳市发改委通知公告",
+      "url": "http://fgw.sz.gov.cn/rss_tzgg/tzggrss_15704.xml",
+      "scope": "local",
+      "language": "zh",
+      "tags": [
+        "policy"
+      ],
+      "note": "含产业专项/低空安全等通知；本地源不做关键词预筛"
+    },
+    {
+      "name": "EC Press Corner",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "policy",
+        "eu"
+      ],
+      "note": "欧委会新闻稿；采集侧有 AI/robot/监管关键词预筛。Digital Strategy 官方 RSS 当前 500，暂用本源。"
+    },
+    {
+      "name": "Politico Europe · AI",
+      "url": "https://www.politico.eu/tag/artificial-intelligence/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "policy",
+        "ai",
+        "eu"
+      ],
+      "note": "布鲁塞尔 AI/数字政策；Euractiv 对本机 403，用 Politico 顶上。"
+    },
+    {
+      "name": "Heise · Security",
+      "url": "https://www.heise.de/security/rss/news-atom.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "eu",
+        "vuln"
+      ],
+      "note": "德语圈安全权威（Atom）"
+    },
+    {
+      "name": "UK NCSC News",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "policy",
+        "security",
+        "uk"
+      ]
+    },
+    {
+      "name": "Check Point Research",
+      "url": "https://research.checkpoint.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "research",
+        "israel"
+      ]
+    },
+    {
+      "name": "CyberArk Blog",
+      "url": "https://www.cyberark.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "vendor",
+        "israel"
+      ]
+    },
+    {
+      "name": "Times of Israel · Technology",
+      "url": "https://www.timesofisrael.com/topic/technology/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "industry",
+        "israel",
+        "tech"
+      ],
+      "note": "以色列科技媒体；依赖关键词预筛。CTech 本机不可达。"
+    },
+    {
+      "name": "The Record",
+      "url": "https://therecord.media/feed",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "vuln"
+      ]
+    },
+    {
+      "name": "Siemens Blog",
+      "url": "https://blog.siemens.com/en/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "industry",
+        "industrial",
+        "eu",
+        "robot"
+      ],
+      "note": "欧系工业/自动化；预筛 AI/robot"
+    },
+    {
+      "name": "CyberScoop",
+      "url": "https://cyberscoop.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "policy",
+        "vuln"
+      ],
+      "note": "P1：安全叙事补强（美政企/监管视角）"
+    },
+    {
+      "name": "Google Safety & Security",
+      "url": "https://blog.google/technology/safety-security/rss/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "research",
+        "vendor"
+      ],
+      "note": "P1：TAG/安全研究邻近源（Threat Analysis Group 专题无独立 RSS）"
+    },
+    {
+      "name": "Google Security Blog",
+      "url": "https://security.googleblog.com/feeds/posts/default",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "security",
+        "research",
+        "vuln"
+      ]
+    },
+    {
+      "name": "Yaskawa Global News",
+      "url": "https://www.yaskawa-global.com/news/rss",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor",
+        "industrial",
+        "japan"
+      ],
+      "note": "P1：日系工业机器人一手；Fanuc 无稳定公开 RSS，靠检索"
+    },
+    {
+      "name": "Le Monde · Artificial Intelligence",
+      "url": "https://www.lemonde.fr/en/artificial-intelligence/rss_full.xml",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "policy",
+        "eu",
+        "france"
+      ],
+      "note": "P1：法语圈/欧盟社会政策视角（英文版）"
+    },
+    {
+      "name": "Numerama",
+      "url": "https://www.numerama.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "tech",
+        "ai",
+        "france",
+        "security"
+      ],
+      "note": "P1：法国科技媒体；条目含法语，预筛保 AI/安全相关"
+    },
+    {
+      "name": "Samsung Newsroom · AI",
+      "url": "https://news.samsung.com/global/tag/ai/feed",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "ai",
+        "vendor",
+        "korea"
+      ],
+      "note": "P1：韩系 AI/半导体相关官方动态"
+    },
+    {
+      "name": "SoftBank Robotics",
+      "url": "https://www.softbankrobotics.com/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "vendor",
+        "japan"
+      ]
+    },
+    {
+      "name": "Nikkei Asia",
+      "url": "https://asia.nikkei.com/rss/feed/nar",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "industry",
+        "asia",
+        "japan",
+        "policy"
+      ],
+      "note": "P1：亚太产业；依赖 AI/robot 预筛"
+    },
+    {
+      "name": "The Japan Times",
+      "url": "https://www.japantimes.co.jp/feed/topstories/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "industry",
+        "japan",
+        "policy"
+      ],
+      "note": "P1：日本综合英文；依赖预筛。NEDO/METI 官方 RSS 本机不可用。"
+    },
+    {
+      "name": "RoboDK Blog",
+      "url": "https://robodk.com/blog/feed/",
+      "scope": "global",
+      "language": "en",
+      "tags": [
+        "robot",
+        "industrial",
+        "research"
+      ],
+      "note": "P1：工业机器人应用/仿真侧补充"
+    }
+  ]
+}

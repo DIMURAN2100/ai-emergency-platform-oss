@@ -1,0 +1,196 @@
+{
+  "eventType": {
+    "id": "T09",
+    "code": "T09",
+    "name": "智能硬件与物联网安全应急",
+    "seq": 9,
+    "coreCapability": "固件、设备身份、僵尸网络、批量终端",
+    "expertRoles": ["IoT 安全专家", "固件工程师", "值班员", "企业设备运维"],
+    "onsiteRequired": "never"
+  },
+  "flow": {
+    "code": "FLOW-IOT",
+    "name": "智能硬件与物联网应急流程",
+    "professionalGoal": "批量隔离与身份作废 → 固件修复刷写 → 存量排查清零",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记设备类型、数量级、异常现象（僵尸网络 / 弱口令等）",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "IoT 安全专家",
+        "actions": "定级；判定是否已被纳入僵尸网络及影响规模",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N3",
+        "name": "响应启动",
+        "seq": 30,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "分派处置组；要求企业提供受影响资产清单",
+        "slaFromLevel": true,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4a"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N4a",
+        "name": "设备隔离与凭据作废",
+        "seq": 40,
+        "ownerRole": "handler",
+        "ownerLabel": "企业设备运维 + IoT 安全专家",
+        "actions": "批量断网隔离、吊销证书与密钥、重置凭据",
+        "slaMinutes": 480,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4b"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N4b",
+        "name": "固件修复与刷写",
+        "seq": 50,
+        "ownerRole": "handler",
+        "ownerLabel": "固件工程师",
+        "actions": "发布安全固件、制定刷写策略、启用签名校验",
+        "slaMinutes": 2880,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4c"],
+        "backCodes": ["N4a"]
+      },
+      {
+        "code": "N4c",
+        "name": "存量排查",
+        "seq": 60,
+        "ownerRole": "expert",
+        "ownerLabel": "IoT 安全专家",
+        "actions": "清查受影响设备并核对修复覆盖率是否达标",
+        "slaMinutes": 1440,
+        "isGate": true,
+        "gateField": "remnant_scan_pass",
+        "gateHint": "存量排查未达标不得结案，请退回「固件修复与刷写」",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N4b"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业联系人",
+        "actions": "确认存量风险可控",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4b", "N4c"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "入知识库，沉淀批量终端处置经验",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "device_type",
+      "label": "设备类型",
+      "type": "text",
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "device_count",
+      "label": "涉及设备数量",
+      "type": "number",
+      "group": "risk",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "botnet_indicator",
+      "label": "僵尸网络迹象",
+      "type": "textarea",
+      "group": "risk",
+      "seq": 30,
+      "visibleNodes": ["*"],
+      "requiredNodes": []
+    },
+    {
+      "key": "asset_inventory",
+      "label": "资产清单说明",
+      "type": "textarea",
+      "group": "action",
+      "seq": 40,
+      "visibleNodes": ["N3", "N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N3"]
+    },
+    {
+      "key": "isolate_revoke_done",
+      "label": "隔离与凭据作废情况",
+      "type": "textarea",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4a"]
+    },
+    {
+      "key": "firmware_version",
+      "label": "安全固件版本",
+      "type": "text",
+      "group": "action",
+      "seq": 60,
+      "visibleNodes": ["N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4b"]
+    },
+    {
+      "key": "remnant_scan_pass",
+      "label": "存量排查是否达标",
+      "type": "bool",
+      "group": "retest",
+      "seq": 70,
+      "visibleNodes": ["N4c", "N5", "N6"],
+      "requiredNodes": ["N4c"]
+    }
+  ]
+}

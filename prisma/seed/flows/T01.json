@@ -1,0 +1,209 @@
+{
+  "eventType": {
+    "id": "T01",
+    "code": "T01",
+    "name": "模型与算法安全应急",
+    "seq": 1,
+    "coreCapability": "对抗样本、注入/越狱、对齐与幻觉评估",
+    "expertRoles": ["算法安全专家", "模型工程", "值班员", "企业技术对接人"],
+    "onsiteRequired": "never"
+  },
+  "flow": {
+    "code": "FLOW-MODEL-ALGO",
+    "name": "模型与算法安全应急流程",
+    "professionalGoal": "复现攻击/异常 → 加固护栏与策略 → 效果复测通过",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记现象、渠道、关联情报；初填模型名称与版本",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "算法安全专家",
+        "actions": "定级；判定攻击类型（注入/越狱/投毒/对抗/幻觉等）；评估影响面",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N3",
+        "name": "响应启动",
+        "seq": 30,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "分派算法安全组；通知企业；明确隔离测试环境要求",
+        "slaFromLevel": true,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4a"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N4a",
+        "name": "攻击复现与取证",
+        "seq": 40,
+        "ownerRole": "expert",
+        "ownerLabel": "算法安全专家",
+        "actions": "脱敏样本复现；保存证据链；记录复现环境与模型版本",
+        "slaMinutes": 480,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4b"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N4b",
+        "name": "护栏与策略加固",
+        "seq": 50,
+        "ownerRole": "handler",
+        "ownerLabel": "模型工程",
+        "actions": "拦截规则、对齐策略、权限收紧、下线风险能力",
+        "slaMinutes": 720,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4c"],
+        "backCodes": ["N4a"]
+      },
+      {
+        "code": "N4c",
+        "name": "效果复测",
+        "seq": 60,
+        "ownerRole": "expert",
+        "ownerLabel": "算法安全专家",
+        "actions": "按同类用例复测；记录评估指标；不通过退回加固节点",
+        "slaMinutes": 480,
+        "isGate": true,
+        "gateField": "retest_pass",
+        "gateHint": "复测未通过不可结案，请退回「护栏与策略加固」继续处置",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N4b"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "企业技术对接人",
+        "actions": "确认加固生效、业务可恢复",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4b", "N4c"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "案例入库（攻击模式、护栏模板、复测用例）",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访（四级事件可配置跳过）",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "model_name",
+      "label": "模型名称",
+      "type": "text",
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"],
+      "hint": "涉事模型或服务名称"
+    },
+    {
+      "key": "model_version",
+      "label": "模型版本",
+      "type": "text",
+      "group": "identity",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "attack_type",
+      "label": "攻击/异常类型",
+      "type": "select",
+      "options": ["提示注入", "越狱绕过", "数据投毒", "对抗样本", "幻觉输出", "模型窃取", "其他"],
+      "group": "risk",
+      "seq": 30,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "prompt_sample",
+      "label": "复现样本（脱敏）",
+      "type": "textarea",
+      "group": "action",
+      "seq": 40,
+      "visibleNodes": ["N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4a"],
+      "hint": "提交前须脱敏，禁止包含真实个人信息"
+    },
+    {
+      "key": "reproduce_result",
+      "label": "是否复现成功",
+      "type": "bool",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N4a", "N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4a"]
+    },
+    {
+      "key": "guardrail_action",
+      "label": "护栏/拦截措施",
+      "type": "textarea",
+      "group": "action",
+      "seq": 60,
+      "visibleNodes": ["N4b", "N4c", "N5", "N6"],
+      "requiredNodes": ["N4b"]
+    },
+    {
+      "key": "eval_metric",
+      "label": "复测指标",
+      "type": "text",
+      "group": "retest",
+      "seq": 70,
+      "visibleNodes": ["N4c", "N5", "N6"],
+      "requiredNodes": ["N4c"],
+      "hint": "如越狱成功率、幻觉率等前后对比"
+    },
+    {
+      "key": "retest_pass",
+      "label": "复测是否通过",
+      "type": "bool",
+      "group": "retest",
+      "seq": 80,
+      "visibleNodes": ["N4c", "N5", "N6"],
+      "requiredNodes": ["N4c"]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "eventType": {
+    "id": "T08",
+    "code": "T08",
+    "name": "车联网与智能网联安全应急",
+    "seq": 8,
+    "coreCapability": "V2X、OTA、远程控制、车云安全",
+    "expertRoles": ["车联网安全专家", "车云/OTA 工程师", "值班员", "车企安全对接人"],
+    "onsiteRequired": "conditional"
+  },
+  "flow": {
+    "code": "FLOW-CAV",
+    "name": "车联网与智能网联应急流程",
+    "professionalGoal": "OTA/远控紧急策略 → 漏洞修复与存量推送 → 按需向车联网漏洞库报送",
+    "nodes": [
+      {
+        "code": "N1",
+        "name": "接报受理",
+        "seq": 10,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "登记车型 / 车云平台、异常类型（OTA / V2X / 远控）",
+        "slaMinutes": 30,
+        "statusOnEnter": "pending_accept",
+        "nextCodes": ["N2"],
+        "backCodes": []
+      },
+      {
+        "code": "N2",
+        "name": "研判分级",
+        "seq": 20,
+        "ownerRole": "expert",
+        "ownerLabel": "车联网安全专家",
+        "actions": "定级；评估影响车辆规模与行车安全风险",
+        "slaFromLevel": true,
+        "statusOnEnter": "assessing",
+        "nextCodes": ["N3"],
+        "backCodes": ["N1"]
+      },
+      {
+        "code": "N3",
+        "name": "OTA / 远控紧急策略",
+        "seq": 30,
+        "ownerRole": "handler",
+        "ownerLabel": "车云/OTA 工程师",
+        "actions": "停发或回滚 OTA、禁用高危远控指令，并留存策略生效证明",
+        "slaMinutes": 120,
+        "isGate": true,
+        "gateField": "ota_emergency_action",
+        "gateMode": "answered",
+        "gateHint": "行车安全优先：必须先落地 OTA 停发/回滚或远控禁用策略",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4a"],
+        "backCodes": ["N2"]
+      },
+      {
+        "code": "N4a",
+        "name": "漏洞分析与修复",
+        "seq": 40,
+        "ownerRole": "handler",
+        "ownerLabel": "车联网安全专家",
+        "actions": "定位根因，输出补丁或配置修复，车云侧加固",
+        "slaMinutes": 1440,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4b"],
+        "backCodes": ["N3"]
+      },
+      {
+        "code": "N4b",
+        "name": "存量车辆排查与推送",
+        "seq": 50,
+        "ownerRole": "handler",
+        "ownerLabel": "车企安全对接人",
+        "actions": "梳理受影响车辆清单，分批推送并统计覆盖率",
+        "slaMinutes": 2880,
+        "statusOnEnter": "handling",
+        "nextCodes": ["N4_5"],
+        "backCodes": ["N4a"]
+      },
+      {
+        "code": "N4_5",
+        "name": "漏洞库报送",
+        "seq": 55,
+        "ownerRole": "expert",
+        "ownerLabel": "车联网安全专家 / 值班员",
+        "actions": "按规则向 CAVD 等报送，记录报送编号",
+        "slaMinutes": 1440,
+        "isConditional": true,
+        "conditionExpr": "level<=2",
+        "statusOnEnter": "handling",
+        "nextCodes": ["N5"],
+        "backCodes": ["N4b"]
+      },
+      {
+        "code": "N5",
+        "name": "结案确认",
+        "seq": 70,
+        "ownerRole": "enterprise",
+        "ownerLabel": "车企联系人",
+        "actions": "确认风险可控、策略可解除",
+        "slaMinutes": 1440,
+        "statusOnEnter": "awaiting_confirm",
+        "nextCodes": ["N6"],
+        "backCodes": ["N4a", "N4b"]
+      },
+      {
+        "code": "N6",
+        "name": "复盘归档",
+        "seq": 80,
+        "ownerRole": "expert",
+        "ownerLabel": "研判专家",
+        "actions": "入知识库，沉淀 OTA 应急与远控风险处置经验",
+        "slaMinutes": 14400,
+        "statusOnEnter": "reviewing",
+        "nextCodes": ["N7"],
+        "backCodes": []
+      },
+      {
+        "code": "N7",
+        "name": "回访评价",
+        "seq": 90,
+        "ownerRole": "duty",
+        "ownerLabel": "值班员",
+        "actions": "满意度回访",
+        "slaMinutes": 7200,
+        "isConditional": true,
+        "conditionExpr": "level<=3",
+        "statusOnEnter": "awaiting_followup",
+        "nextCodes": [],
+        "backCodes": []
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "vehicle_model",
+      "label": "车型 / 车云平台",
+      "type": "text",
+      "group": "identity",
+      "seq": 10,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "affected_vehicle_count",
+      "label": "影响车辆规模",
+      "type": "number",
+      "group": "risk",
+      "seq": 20,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "driving_safety_risk",
+      "label": "行车安全风险",
+      "type": "select",
+      "options": ["可导致失控", "可导致功能异常", "仅信息泄露", "待评估"],
+      "group": "risk",
+      "seq": 30,
+      "visibleNodes": ["*"],
+      "requiredNodes": ["N2"]
+    },
+    {
+      "key": "ota_emergency_action",
+      "label": "OTA 紧急策略",
+      "type": "select",
+      "options": ["停发新包", "回滚上一版本", "灰度暂停", "无需 OTA 处置"],
+      "group": "action",
+      "seq": 40,
+      "visibleNodes": ["N3", "N4a", "N4b", "N4_5", "N5", "N6"],
+      "requiredNodes": ["N3"],
+      "hint": "硬卡点字段"
+    },
+    {
+      "key": "remote_ctrl_policy",
+      "label": "远控紧急策略",
+      "type": "textarea",
+      "group": "action",
+      "seq": 50,
+      "visibleNodes": ["N3", "N4a", "N4b", "N4_5", "N5", "N6"],
+      "requiredNodes": ["N3"]
+    },
+    {
+      "key": "fix_version",
+      "label": "修复版本",
+      "type": "text",
+      "group": "action",
+      "seq": 60,
+      "visibleNodes": ["N4a", "N4b", "N4_5", "N5", "N6"],
+      "requiredNodes": ["N4a"]
+    },
+    {
+      "key": "patch_coverage",
+      "label": "存量修复覆盖率",
+      "type": "text",
+      "group": "retest",
+      "seq": 70,
+      "visibleNodes": ["N4b", "N4_5", "N5", "N6"],
+      "requiredNodes": ["N4b"]
+    },
+    {
+      "key": "cavd_report_no",
+      "label": "漏洞库报送编号",
+      "type": "text",
+      "group": "retest",
+      "seq": 80,
+      "visibleNodes": ["N4_5", "N5", "N6"],
+      "requiredNodes": ["N4_5"]
+    }
+  ]
+}
